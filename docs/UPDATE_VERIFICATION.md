@@ -147,3 +147,9 @@ forsiden sier «tolv» seks steder og «elleve» ingen, `/gps/` er byte-identisk
 `site/index.html` og har tolv kort, og den nye mappen og bildene svarer 200 uten
 feil i nettleseren. Forsiden er kopiert til speilet `X:\repos\bredland.no`
 (lokal commit `2967889`, ikke pushet).
+
+Senere samme dag, fra `cab1ffd`: Opus-gjennomgangen som GPT-6.3 Astra startet
+underveis, er tatt ut av sammenligningen etter eierens ønske (kostnaden er nå
+$1,18). Bare `gps/index.html` er endret; forsiden ble skrevet med samme innhold.
+Backup `bredland-publish-20261213-1930Z`. Live `/gps/` er byte-identisk med
+`site/index.html` og nevner ikke gjennomgangen.
