@@ -1,40 +1,4 @@
 {
-  "description": "Publisering 13. desember 2026: GPT-6.3 Astra som tolvte svar. Forsiden går fra elleve til tolv KI-modeller i meta-beskrivelsen, GPS-kortet og seksjonen #gps. Hvert før-utdrag må forekomme nøyaktig én gang i den live filen.",
-  "patches": [
-    {
-      "target": "index.html",
-      "before": "en tegnet GPS-forklaring laget av elleve KI-modeller fra samme oppgave.",
-      "after": "en tegnet GPS-forklaring laget av tolv KI-modeller fra samme oppgave."
-    },
-    {
-      "target": "index.html",
-      "before": "et forsøk med elleve språkmodeller, fra Claude Fable 5.1 og GPT-6 Astra til Gemini 4 Neon, GPT-6.2 Sol og Claude Fable 5.2. Elleve ulike svar på samme oppgave,",
-      "after": "et forsøk med tolv språkmodeller, fra Claude Fable 5.1 og GPT-6 Astra til Gemini 4 Neon, Claude Fable 5.2 og GPT-6.3 Astra. Tolv ulike svar på samme oppgave,"
-    },
-    {
-      "target": "index.html",
-      "before": "<small>bredland.no/gps · én prompt · elleve KI-modeller</small>",
-      "after": "<small>bredland.no/gps · én prompt · tolv KI-modeller</small>"
-    },
-    {
-      "target": "index.html",
-      "before": "<h2>Hvordan GPS virker: én prompt, elleve KI-modeller</h2>\n    <p>Hva skjer når elleve språkmodeller får samme oppgave:",
-      "after": "<h2>Hvordan GPS virker: én prompt, tolv KI-modeller</h2>\n    <p>Hva skjer når tolv språkmodeller får samme oppgave:"
-    },
-    {
-      "target": "index.html",
-      "before": "<strong>Claude Fable 5.2</strong> og <strong>Claude Haiku 5.5</strong>. De leverte alt fra",
-      "after": "<strong>Claude Fable 5.2</strong>, <strong>Claude Haiku 5.5</strong> og <strong>GPT-6.3 Astra</strong>. De leverte alt fra"
-    },
-    {
-      "target": "index.html",
-      "before": "og Haiku 5.5 med hele forklaringen i én fil. Sammenligningen kan filtreres",
-      "after": "og Haiku 5.5 med hele forklaringen i én fil. 13. desember kom GPT-6.3 Astra med et tegnet landskap på rutepapir, laget på sju minutter med egen nettleserkontroll. Sammenligningen kan filtreres"
-    },
-    {
-      "target": "index.html",
-      "before": "<a href=\"/gps/\">Se prompten, de elleve svarene og sammenligningen.</a>",
-      "after": "<a href=\"/gps/\">Se prompten, de tolv svarene og sammenligningen.</a>"
-    }
-  ]
+  "description": "Ingen forsideendringer i denne publiseringen (bare gps/index.html). Legg inn før/etter-utdrag her når forsiden skal endres; hvert før-utdrag må forekomme nøyaktig én gang i den live filen.",
+  "patches": []
 }

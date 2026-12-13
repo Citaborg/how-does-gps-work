@@ -142,8 +142,8 @@ er derfor oppgitt separat og erstatter ikke tiden til ferdig svar.
   commit (`0dae0da`) med arbeidskort. Etter arbeidsreglene startet den selv
   Claude Opus 5.5 (high, planmodus) via Claude Code for en skrivebeskyttet
   gjennomgang, 18:49:23–18:50:47, parallelt med egne nettlesertester; den
-  gjennomgangen er eksportert som eget utdrag og er ikke lagt til tiden. To av
-  funnene (dopplermerkene og fullskjermknappen) ble rettet før ferdigmeldingen.
+  gjennomgangen er eksportert som eget utdrag, men holdes utenfor
+  sammenligningen: tiden, tokenene og kostnaden er ikke regnet med.
 
 ## Tokenregnskap
 
@@ -167,8 +167,7 @@ cache-opprettelse og **7 321 789** cache-lesing, fra 34 unike meldings-ID-er og
 35 verktøykall fram til siste appkontroll.
 GPT-6.3 Astra: **12 495** output (433 resonnering) og **862 311** input, hvorav
 **817 920** cachet, ved ferdigmeldingen. Største enkeltforespørsel var 53 645
-tokens inn. Opus-gjennomgangen den startet: **8 611** output, **4** vanlig
-input, **71 177** cache-opprettelse (1 t) og **57 498** cache-lesing.
+tokens inn. Opus-gjennomgangen er ikke regnet med.
 Fable 5.2: **135 995** output, **46** vanlig input, **414 955**
 cache-opprettelse og **3 773 235** cache-lesing. Haiku 5.5: **116 102** output,
 **18** vanlig input, **178 370** cache-opprettelse og **1 058 828** cache-lesing.
@@ -198,9 +197,8 @@ leverandørenes offentlige API-priser. Prisene er lest 19. november 2026 fra
 kjøredato og 19. november ble funnet for noen av modellene; prissidene oppgir
 bare varslede økninger (Gemini 4 Argon dobles 1. desember 2026, Gemini 3.8 Flash
 1. januar 2027). Historiske priser er ikke kontrollert mot arkiverte sider.
-GPT-6.3 Astra ($8 / $0,40 / $40) og Claude Opus 5.5 er lest på nytt fra de samme
-sidene 13. desember 2026; Opus-prisen er uendret. Ingen av de nye forespørslene
-var lange nok til langkontekst-pris.
+GPT-6.3 Astra ($8 / $0,40 / $40) er lest fra den samme siden 13. desember 2026.
+Ingen av forespørslene var lange nok til langkontekst-pris.
 
 Priser i USD per 1M tokens.
 
@@ -220,9 +218,7 @@ Priser i USD per 1M tokens.
 | GPT-6.2 Sol | 2 | 0,10 | – | 10 | **0,47** |
 | Claude Fable 5.2 | 8 | 0,20 | 16 | 40 | **12,83** |
 | Claude Haiku 5.5 | 0,10 / 0,50 | 0,01 / 0,05 | 0,20 / 1,00 | 0,50 / 2,50 | **0,25** |
-| GPT-6.3 Astra (hovedtråd) | 8 | 0,40 | – | 40 | 1,18 |
-| Claude Opus 5.5 (gjennomgang) | 4 | 0,20 | 8 | 20 | 0,75 |
-| GPT-6.3 Astra samlet | | | | | **1,94** |
+| GPT-6.3 Astra | 8 | 0,40 | – | 40 | **1,18** |
 
 Slik er det regnet:
 
