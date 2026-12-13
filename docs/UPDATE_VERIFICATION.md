@@ -130,3 +130,20 @@ skjermbilder, 43 småbilder i `gps/img/t/`, og to endrede filer (`index.html`,
 Før publisering ble den nye siden kontrollert lokalt ved 1440×900 og 390×844:
 standardfilteret viser tre kolonner uten rulling på skrivebord, «Alle» gir
 rulling med hint og kantskygge, ingen sideoverflyt, bildedialogen åpner og blar.
+
+## Publisert 13. desember 2026, tolv svar
+
+Kjørt fra `main` / `62e6a01` (pushet):
+`python scripts/publish.py --web-root Y:\bredland.no --apply --backup-dir
+C:\Users\larst\.agents\private-archives\bredland-publish-20261213-1905Z`.
+**13 filer** publisert og hashkontrollert: GPT-6.3 Astra (`gps/gpt-63-astra-medium/`,
+tre filer), fire skjermbilder med småbilder, og to endrede filer (`index.html`,
+`gps/index.html`). `python scripts/test_publish.py`: 4/4 før publisering. Før
+publisering ble en kopi av den live forsiden og `gps/` kontrollert lokalt i
+Chrome ved 1440×900 og 390×844: tolv kort, 36 småbilder, 13 kolonner i begge
+tabellene, standardfilteret viser Neon, Fable 5.2 og GPT-6.3 Astra, ingen
+sideoverflyt eller konsollfeil. Kontroll mot https://www.bredland.no etterpå:
+forsiden sier «tolv» seks steder og «elleve» ingen, `/gps/` er byte-identisk med
+`site/index.html` og har tolv kort, og den nye mappen og bildene svarer 200 uten
+feil i nettleseren. Forsiden er kopiert til speilet `X:\repos\bredland.no`
+(lokal commit `2967889`, ikke pushet).
