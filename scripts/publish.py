@@ -14,9 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Published slug -> (repo folder, runtime files delivered by the model)
 # Published 19 November 2026: fable-52-medium, haiku-55-high, their screenshots and all thumbnails.
+# 13 December 2026: gpt-63-astra-medium and its four screenshots with thumbnails.
 # Add new apps as slug -> (repo folder, runtime files), and new images (thumbnails as 't/<name>').
-APPS = {}
-IMAGES = ()
+APPS = {
+    'gpt-63-astra-medium': ('GPT-6.3-Astra-medium', ('index.html', 'film.js', 'style.css')),
+}
+IMAGES = tuple(prefix + 'astra63-' + name + '.jpg'
+               for name in ('0-intro', '1-2d', '2-3d', '3-ekko') for prefix in ('', 't/'))
 TEXT_TARGETS = ('index.html',)
 
 

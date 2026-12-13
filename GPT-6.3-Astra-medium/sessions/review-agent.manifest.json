@@ -1,0 +1,36 @@
+{
+  "session_id": "5a989482-efd6-4f70-b465-326a4d9e4ab7",
+  "source_kind": "claude",
+  "source_filename": "5a989482-efd6-4f70-b465-326a4d9e4ab7.jsonl",
+  "source_sha256": "7cb5da81a2be7d1ebc43311b65179b9aa2a0d152a301b6a9fd21c039bed54ac7",
+  "decoded_source_sha256": "7cb5da81a2be7d1ebc43311b65179b9aa2a0d152a301b6a9fd21c039bed54ac7",
+  "source_record_bounds_inclusive": [
+    5,
+    63
+  ],
+  "trace_sha256": "457b6aba0ae97c8261fe53f767edf001bc2ff3b93386e42b6458a741f317c82a",
+  "events": 5,
+  "models_observed": [
+    "claude-opus-5-5"
+  ],
+  "first_dialogue_at": "2026-12-13T18:49:23.155Z",
+  "last_dialogue_at": "2026-12-13T18:50:47.589Z",
+  "last_cumulative_token_usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 71177,
+    "cache_read_input_tokens": 57498,
+    "output_tokens": 8611
+  },
+  "usage_method": "sum last usage per unique assistant message ID",
+  "bounded_source_end_at": "2026-12-13T18:50:47.589Z",
+  "omitted": [
+    "system/developer/environment instructions",
+    "private reasoning",
+    "tool arguments and outputs",
+    "binary data"
+  ],
+  "redacted": [
+    "absolute local and network paths"
+  ],
+  "prompt": "../../USER_PROMPTS.md"
+}

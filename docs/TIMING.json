@@ -296,6 +296,24 @@
       "user_pause_seconds": 0,
       "publication_only_seconds": 0,
       "display": "8:52"
+    },
+    {
+      "app": "GPT-6.3-Astra-medium",
+      "trace": "GPT-6.3-Astra-medium/sessions/creation.jsonl",
+      "intervals": [
+        {
+          "start_record": 12,
+          "end_record": 168,
+          "start": "2026-12-13T18:44:36.563Z",
+          "end": "2026-12-13T18:51:39.814Z",
+          "category": "implementation_and_checks",
+          "seconds": 423.251
+        }
+      ],
+      "implementation_and_checks_seconds": 423.251,
+      "user_pause_seconds": 0,
+      "publication_only_seconds": 0,
+      "display": "7:03"
     }
   ],
   "other_attempts": [

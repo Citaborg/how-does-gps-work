@@ -1,0 +1,38 @@
+{
+  "session_id": "01a270b7-b7f5-7702-83d1-5730c83e10dd",
+  "source_kind": "codex",
+  "source_filename": "rollout-2026-12-13T19-43-38-01a270b7-b7f5-7702-83d1-5730c83e10dd.jsonl",
+  "source_sha256": "56492d63c02f8848345d459c1a45225e85d5a8e340b58821a788f9d823da18e3",
+  "decoded_source_sha256": "56492d63c02f8848345d459c1a45225e85d5a8e340b58821a788f9d823da18e3",
+  "source_record_bounds_inclusive": [
+    12,
+    168
+  ],
+  "trace_sha256": "1dab2ed5078660eb4f471e99372deb519a59e358641bfb8f515a179ff8693005",
+  "events": 28,
+  "models_observed": [
+    "gpt-6.3-astra"
+  ],
+  "first_dialogue_at": "2026-12-13T18:44:36.563Z",
+  "last_dialogue_at": "2026-12-13T18:51:39.814Z",
+  "last_cumulative_token_usage": {
+    "input_tokens": 862311,
+    "cached_input_tokens": 817920,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 12495,
+    "reasoning_output_tokens": 433,
+    "total_tokens": 874806
+  },
+  "usage_method": "last cumulative counter",
+  "bounded_source_end_at": "2026-12-13T18:51:39.814Z",
+  "omitted": [
+    "system/developer/environment instructions",
+    "private reasoning",
+    "tool arguments and outputs",
+    "binary data"
+  ],
+  "redacted": [
+    "absolute local and network paths"
+  ],
+  "prompt": "../../USER_PROMPTS.md"
+}

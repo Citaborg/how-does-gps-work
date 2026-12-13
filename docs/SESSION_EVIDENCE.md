@@ -2,7 +2,7 @@
 
 Kontrollert 29. oktober 2026, oppdatert 19. november 2026 med Gemini 4 Neon,
 GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2, Claude Haiku 5.5 og Antigravitys
-tokenfelt. Hver app har en `sessions/`-mappe med avgrensede
+tokenfelt, og 13. desember 2026 med GPT-6.3 Astra. Hver app har en `sessions/`-mappe med avgrensede
 JSONL-utdrag og manifest med opprinnelig sesjons-ID, kildefilens SHA-256,
 inklusive linje-/steggrenser og utdragets SHA-256. Dialogene er lesbare uten et
 bestemt KI-verktøy. Den felles bestillingen ligger i [USER_PROMPTS.md](../USER_PROMPTS.md).
@@ -36,6 +36,7 @@ hovedutdraget, og tallene deres endres derfor ikke av pausefratrekket.
 | GPT-6.2 Sol/medium | 19.11 11:59:25.749 | 19.11 12:09:22.753 | **9:57** | [dialog](../GPT-6.2-Sol-medium/sessions/creation.jsonl) |
 | Claude Fable 5.2/medium | 19.11 14:30:42.232 | 19.11 14:56:48.706 | **26:06** | [dialog](../Fable-5.2-medium/sessions/creation.jsonl) |
 | Claude Haiku 5.5/high | 19.11 14:45:32.463 | 19.11 14:54:24.086 | **8:52** | [dialog](../Haiku-5.5-high/sessions/creation.jsonl) |
+| GPT-6.3 Astra/medium | 13.12 18:44:36.563 | 13.12 18:51:39.814 | **7:03** | [dialog](../GPT-6.3-Astra-medium/sessions/creation.jsonl), [gjennomgang](../GPT-6.3-Astra-medium/sessions/review-agent.jsonl) |
 | Interaktiv Gemini-referanse | 20.09 11:15:03 | 20.09 12:06:32 (siste) | **25:26** | [dialog](../Gemini-3.8-Flash-interactive/sessions/creation.jsonl) |
 
 ### Den interaktive referansen, økt for økt
@@ -129,6 +130,20 @@ er derfor oppgitt separat og erstatter ikke tiden til ferdig svar.
   måte. Én tur fra 14:45:32 til 14:54:24, 10 verktøykall: én fil skrevet, tre
   Node-kontroller mot stubbet canvas og to tekstrettinger. Modellen skrev selv
   at siden ikke var sett i en nettleser.
+- GPT-6.3 Astra (Codex, reasoning effort medium) ble startet 13. desember med
+  «les og utfør USER_PROMPTS.», men ikke i en tom mappe: mappen lå inne i dette
+  repoet, så arbeidsreglene i `AGENTS.md` ble lastet. Mappen hadde bare en kopi
+  av prompten (byte-identisk med roten). Modellen leste også rotkopien og listet
+  filnavnene på prosjektets arbeidskort, men verktøykallene viser ingen lesing av
+  de andre svarmappene. Én tur fra 18:44:36 til ferdigmeldingen 18:51:39,
+  21 verktøykall i Codex' kodemodus (flere kommandoer per kall): UiO hentet med
+  nettverktøyet, tre filer skrevet, Playwright i Chrome ved 1920×1080 og 390×844
+  med skjermbilder modellen så på selv, tre runder med rettelser og en lokal
+  commit (`0dae0da`) med arbeidskort. Etter arbeidsreglene startet den selv
+  Claude Opus 5.5 (high, planmodus) via Claude Code for en skrivebeskyttet
+  gjennomgang, 18:49:23–18:50:47, parallelt med egne nettlesertester; den
+  gjennomgangen er eksportert som eget utdrag og er ikke lagt til tiden. To av
+  funnene (dopplermerkene og fullskjermknappen) ble rettet før ferdigmeldingen.
 
 ## Tokenregnskap
 
@@ -150,6 +165,10 @@ Det gamle tallet 151 000 er ikke gjenbrukt for dette kortere utdraget.
 Opus har på samme måte **182 438** output, **63** vanlig input, **386 227**
 cache-opprettelse og **7 321 789** cache-lesing, fra 34 unike meldings-ID-er og
 35 verktøykall fram til siste appkontroll.
+GPT-6.3 Astra: **12 495** output (433 resonnering) og **862 311** input, hvorav
+**817 920** cachet, ved ferdigmeldingen. Største enkeltforespørsel var 53 645
+tokens inn. Opus-gjennomgangen den startet: **8 611** output, **4** vanlig
+input, **71 177** cache-opprettelse (1 t) og **57 498** cache-lesing.
 Fable 5.2: **135 995** output, **46** vanlig input, **414 955**
 cache-opprettelse og **3 773 235** cache-lesing. Haiku 5.5: **116 102** output,
 **18** vanlig input, **178 370** cache-opprettelse og **1 058 828** cache-lesing.
@@ -179,6 +198,9 @@ leverandørenes offentlige API-priser. Prisene er lest 19. november 2026 fra
 kjøredato og 19. november ble funnet for noen av modellene; prissidene oppgir
 bare varslede økninger (Gemini 4 Argon dobles 1. desember 2026, Gemini 3.8 Flash
 1. januar 2027). Historiske priser er ikke kontrollert mot arkiverte sider.
+GPT-6.3 Astra ($8 / $0,40 / $40) og Claude Opus 5.5 er lest på nytt fra de samme
+sidene 13. desember 2026; Opus-prisen er uendret. Ingen av de nye forespørslene
+var lange nok til langkontekst-pris.
 
 Priser i USD per 1M tokens.
 
@@ -198,6 +220,9 @@ Priser i USD per 1M tokens.
 | GPT-6.2 Sol | 2 | 0,10 | – | 10 | **0,47** |
 | Claude Fable 5.2 | 8 | 0,20 | 16 | 40 | **12,83** |
 | Claude Haiku 5.5 | 0,10 / 0,50 | 0,01 / 0,05 | 0,20 / 1,00 | 0,50 / 2,50 | **0,25** |
+| GPT-6.3 Astra (hovedtråd) | 8 | 0,40 | – | 40 | 1,18 |
+| Claude Opus 5.5 (gjennomgang) | 4 | 0,20 | 8 | 20 | 0,75 |
+| GPT-6.3 Astra samlet | | | | | **1,94** |
 
 Slik er det regnet:
 
