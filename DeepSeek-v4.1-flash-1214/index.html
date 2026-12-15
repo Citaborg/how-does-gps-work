@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08101a">
+  <meta name="description" content="En håndtegnet reise gjennom GPS: fra én sirkel i 2D til fire kuler i 3D, med Doppler, efemerider, ekko og jamming.">
+  <title>Prikken der alt møtes – GPS forklart</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2308101a'/%3E%3Ccircle cx='22' cy='25' r='14' fill='none' stroke='%23ff7d6b' stroke-width='3'/%3E%3Ccircle cx='41' cy='23' r='14' fill='none' stroke='%235fe3d4' stroke-width='3'/%3E%3Ccircle cx='32' cy='41' r='14' fill='none' stroke='%23ffd166' stroke-width='3'/%3E%3Ccircle cx='33' cy='30' r='4.5' fill='%23fff8e8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage" class="stage">
+    <div id="frame" class="frame">
+      <canvas id="canvas" aria-label="Animert forklaring av hvordan GPS virker, tegnet for hånd på papir.">
+        Nettleseren din støtter ikke canvas. Du kan fortsatt lese kildene nederst.
+      </canvas>
+
+      <div id="ui" class="ui" aria-hidden="false">
+        <aside id="story" class="story" aria-live="polite" aria-atomic="true"></aside>
+
+        <div class="footer">
+          <a href="https://www.uio.no/studier/emner/matnat/astro/AST2000/h24/blogger/bloggen-til-ellen-og-erica/9-generell-relativitet/gps(1).html" target="_blank" rel="noopener noreferrer">
+            Kilde: Universitetet i Oslo · «GPS» (AST2000, H24) <span aria-hidden="true">↗</span>
+          </a>
+          <span class="footer-note">Forenklede illustrasjoner · ikke i målestokk</span>
+        </div>
+
+        <section class="controls" id="controls" aria-label="Videoavspiller">
+          <div class="scrub" id="scrub">
+            <div class="scrub-track" aria-hidden="true">
+              <div class="scrub-fill" id="scrubFill"></div>
+              <div class="scrub-ticks" id="scrubTicks"></div>
+              <div class="scrub-thumb" id="scrubThumb"></div>
+            </div>
+            <div class="scrub-tip" id="scrubTip" aria-hidden="true">00:00</div>
+            <input class="scrub-input" id="seek" type="range" min="0" max="100" step="0.01" value="0" aria-label="Tid i filmen">
+          </div>
+
+          <div class="controls-row">
+            <button class="icon-btn play-btn" id="playBtn" type="button" aria-label="Spill av" title="Spill av (mellomrom)">
+              <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.3v13.4c0 .8.9 1.3 1.6.9l10.2-6.7c.6-.4.6-1.3 0-1.7L9.8 4.4c-.7-.4-1.6.1-1.6.9Z"/></svg>
+              <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.1"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.1"/></svg>
+              <svg class="ico ico-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 0 6.6 9.3c.2-.6-.2-1.1-.8-1.1-.4 0-.8.2-.9.6A5.2 5.2 0 1 1 12 6.8c1.2 0 2.3.4 3.2 1.1l-1.8.1c-.5 0-.9.4-.9.9s.4.8.9.8l3.8-.2c.5 0 .9-.4.9-.9V4.8c0-.5-.4-.9-.9-.9s-.9.4-.9.9V6A7 7 0 0 0 12 5Z"/></svg>
+            </button>
+            <button class="icon-btn" id="prevBtn" type="button" aria-label="Forrige kapittel" title="Forrige kapittel">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 5.4c.5 0 .9.4.9.9v11.4c0 .5-.4.9-.9.9s-.9-.4-.9-.9V6.3c0-.5.4-.9.9-.9Zm11.1.2c.6-.4 1.4 0 1.4.8v11.2c0 .8-.8 1.2-1.4.8l-8.2-5.6a1 1 0 0 1 0-1.6l8.2-5.6Z"/></svg>
+            </button>
+            <button class="icon-btn" id="nextBtn" type="button" aria-label="Neste kapittel" title="Neste kapittel">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.4 5.4c.5 0 .9.4.9.9v11.4c0 .5-.4.9-.9.9s-.9-.4-.9-.9V6.3c0-.5.4-.9.9-.9ZM6.3 5.6c-.6-.4-1.4 0-1.4.8v11.2c0 .8.8 1.2 1.4.8l8.2-5.6a1 1 0 0 0 0-1.6L6.3 5.6Z"/></svg>
+            </button>
+
+            <button class="chapter-btn" id="chapterBtn" type="button" aria-haspopup="listbox" aria-expanded="false" title="Velg kapittel">
+              <span class="chapter-btn-no" id="chapterNo">00</span>
+              <span class="chapter-btn-text">
+                <span class="chapter-btn-label">Kapittel</span>
+                <span class="chapter-btn-name" id="chapterName">Åpning</span>
+              </span>
+              <svg class="ico ico-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.3 9.3a1 1 0 0 1 1.4-.1l4.3 3.7 4.3-3.7a1 1 0 1 1 1.3 1.5l-5 4.3a1 1 0 0 1-1.3 0l-5-4.3a1 1 0 0 1-.1-1.4Z"/></svg>
+            </button>
+
+            <span class="time" id="timeLabel">00:00 <span class="time-sep">/</span> 00:00</span>
+
+            <button class="icon-btn" id="fullBtn" type="button" aria-label="Fullskjerm" title="Fullskjerm">
+              <svg class="ico ico-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 5.2h5.1c.5 0 .9.4.9.9s-.4.9-.9.9H7.1l4 4c.4.4.4 1 0 1.4s-1 .4-1.4 0l-4-4v3.2c0 .5-.4.9-.9.9s-.9-.4-.9-.9V6.1c0-.5.4-.9.9-.9Zm8.5 13.6h5.1c.5 0 .9-.4.9-.9v-5.1c0-.5-.4-.9-.9-.9s-.9.4-.9.9v3.2l-4-4a1 1 0 0 0-1.4 1.4l4 4h-3.2c-.5 0-.9.4-.9.9s.4.9.9.9Z"/></svg>
+              <svg class="ico ico-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 4.8c.5 0 .9.4.9.9s-.4.9-.9.9H7.1l4 4a1 1 0 0 1-1.4 1.4l-4-4v3.2c0 .5-.4.9-.9.9s-.9-.4-.9-.9V5.7c0-.5.4-.9.9-.9h5Zm4.4 14.4H9.1c-.5 0-.9-.4-.9-.9s.4-.9.9-.9h3.2l-4-4a1 1 0 0 1 1.4-1.4l4 4v-3.2c0-.5.4-.9.9-.9s.9.4.9.9v5.1c0 .5-.4.9-.9.9Z"/></svg>
+            </button>
+          </div>
+
+          <div class="chapter-menu" id="chapterMenu" role="listbox" aria-label="Kapitler"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <noscript>
+    <p style="color:#eee;font-family:sans-serif;padding:2rem;text-align:center">Denne filmen trenger JavaScript. Kilden er <a href="https://www.uio.no/studier/emner/matnat/astro/AST2000/h24/blogger/bloggen-til-ellen-og-erica/9-generell-relativitet/gps(1).html" style="color:#ffd166">Universitetet i Oslo – GPS (AST2000, H24)</a>.</p>
+  </noscript>
+
+  <script src="js/core.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>
