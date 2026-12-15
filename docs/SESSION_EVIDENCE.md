@@ -2,7 +2,8 @@
 
 Kontrollert 29. oktober 2026, oppdatert 19. november 2026 med Gemini 4 Neon,
 GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2, Claude Haiku 5.5 og Antigravitys
-tokenfelt, og 13. desember 2026 med GPT-6.3 Astra. Hver app har en `sessions/`-mappe med avgrensede
+tokenfelt, 13. desember 2026 med GPT-6.3 Astra og 15. desember med DeepSeek
+V4.1 Flash, som ikke har noe sesjonsutdrag. De andre appene har en `sessions/`-mappe med avgrensede
 JSONL-utdrag og manifest med opprinnelig sesjons-ID, kildefilens SHA-256,
 inklusive linje-/steggrenser og utdragets SHA-256. Dialogene er lesbare uten et
 bestemt KI-verktøy. Den felles bestillingen ligger i [USER_PROMPTS.md](../USER_PROMPTS.md).
@@ -37,6 +38,7 @@ hovedutdraget, og tallene deres endres derfor ikke av pausefratrekket.
 | Claude Fable 5.2/medium | 19.11 14:30:42.232 | 19.11 14:56:48.706 | **26:06** | [dialog](../Fable-5.2-medium/sessions/creation.jsonl) |
 | Claude Haiku 5.5/high | 19.11 14:45:32.463 | 19.11 14:54:24.086 | **8:52** | [dialog](../Haiku-5.5-high/sessions/creation.jsonl) |
 | GPT-6.3 Astra/medium | 13.12 18:44:36.563 | 13.12 18:51:39.814 | **7:03** | [dialog](../GPT-6.3-Astra-medium/sessions/creation.jsonl), [gjennomgang](../GPT-6.3-Astra-medium/sessions/review-agent.jsonl) |
+| DeepSeek V4.1 Flash/High | 15.12, klokkeslett ikke oppgitt | ikke oppgitt | **35:36** (oppgitt) | ikke innsendt, se under |
 | Interaktiv Gemini-referanse | 20.09 11:15:03 | 20.09 12:06:32 (siste) | **25:26** | [dialog](../Gemini-3.8-Flash-interactive/sessions/creation.jsonl) |
 
 ### Den interaktive referansen, økt for økt
@@ -144,6 +146,12 @@ er derfor oppgitt separat og erstatter ikke tiden til ferdig svar.
   gjennomgang, 18:49:23–18:50:47, parallelt med egne nettlesertester; den
   gjennomgangen er eksportert som eget utdrag, men holdes utenfor
   sammenligningen: tiden, tokenene og kostnaden er ikke regnet med.
+- DeepSeek V4.1 Flash (DeepSeek Harness, effort High) ble kjørt av Ullerik
+  15. desember og sendt inn som [pull request #11](https://github.com/Citaborg/how-does-gps-work/pull/11).
+  Ifølge [notatet](../DeepSeek-v4.1-flash-1214/NOTES.md) var det én tur på 35:36
+  uten presisering, startet uten andre svar i mappen. Det følger ikke med noen
+  logg, så tiden, tokentallene og arbeidsmåten er innsenderens opplysninger og
+  ikke kontrollert her. Kjøringen står derfor ikke i `TIMING.json`.
 
 ## Tokenregnskap
 
@@ -186,9 +194,12 @@ det tidligere Flash-anslaget på 50 000 behandles ikke som et sammenlignbart må
 tall. Feltene er Antigravitys egne tellere og tilsvarer ikke direkte Codex- eller
 Claude Code-kategoriene.
 
+DeepSeek V4.1 Flash, fra bruksoversikten i DeepSeek Harness: **375 531** output og
+**60 763 816** input, hvorav **60 563 072** cachet.
+
 ## Kostnad til listepris
 
-Alle kjøringene gikk på abonnement (Claude Code, Codex, Antigravity) og ble ikke
+De tolv første kjøringene gikk på abonnement (Claude Code, Codex, Antigravity) og ble ikke
 fakturert per token. Tabellen viser hva tokentallene over ville kostet til
 leverandørenes offentlige API-priser. Prisene er lest 19. november 2026 fra
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing),
@@ -219,6 +230,7 @@ Priser i USD per 1M tokens.
 | Claude Fable 5.2 | 8 | 0,20 | 16 | 40 | **12,83** |
 | Claude Haiku 5.5 | 0,10 / 0,50 | 0,01 / 0,05 | 0,20 / 1,00 | 0,50 / 2,50 | **0,25** |
 | GPT-6.3 Astra | 8 | 0,40 | – | 40 | **1,18** |
+| DeepSeek V4.1 Flash | 0,15 | 0,003 | – | 0,60 | **0,44** |
 
 Slik er det regnet:
 
@@ -233,6 +245,11 @@ Slik er det regnet:
   brukt. Med fem minutters cache ville Opus blitt 7,04 dollar.
 - **Haiku 5.5** har to prislister, valgt per forespørsel etter promptlengde. Tre
   forespørsler lå under 100 000 tokens (0,07 dollar), seks over (0,18 dollar).
+- **DeepSeek** ($0,15 / $0,003 / $0,60) er lest fra
+  [prissiden](https://api-docs.deepseek.com/quick_start/pricing/) 15. desember 2026.
+  Det er prisen utenom høytrafikk, slik innsenderen har regnet. I høytrafikk
+  (hverdager 01–04 og 06–10 UTC) er alt dobbelt så dyrt, altså 0,87 dollar.
+  Klokkeslettet for kjøringen er ikke oppgitt, og heller ikke om den ble fakturert.
 - **Antigravity:** `input_tokens` prises som inn, `cache_read_tokens` som cachet
   og `output_tokens` som ut. Om feltet for output inkluderer tenketokens er ikke
   dokumentert; i så fall er Gemini-tallene for lave.

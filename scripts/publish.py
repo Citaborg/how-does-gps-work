@@ -17,8 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # 13 December 2026: gpt-63-astra-medium and its four screenshots with thumbnails.
 # Add new apps as slug -> (repo folder, runtime files), and new images (thumbnails as 't/<name>').
 # Later the same day: only gps/index.html, with the Opus review taken out of the comparison.
-APPS = {}
-IMAGES = ()
+# 15 December 2026: deepseek-41-flash-high and its four screenshots with thumbnails.
+APPS = {
+    'deepseek-41-flash-high': ('DeepSeek-v4.1-flash-1214', (
+        'index.html', 'styles.css', 'js/core.js', 'js/draw.js', 'js/scenes.js', 'js/player.js')),
+}
+IMAGES = tuple(folder + name for folder in ('', 't/') for name in (
+    'ds41-0-intro.jpg', 'ds41-1-2d.jpg', 'ds41-2-3d.jpg', 'ds41-3-ekko.jpg'))
 TEXT_TARGETS = ('index.html',)
 
 
