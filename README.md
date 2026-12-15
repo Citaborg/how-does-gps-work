@@ -20,7 +20,7 @@ Den samme samlede oppgaven gitt til tretten språkmodeller høsten 2026. Hver av
 | `Fable-5.2-medium/` | Claude Fable 5.2 | Claude Code, reasoning effort medium | 26:06 | 19 kapitler, 9:34 | $12,83 | https://www.bredland.no/gps/fable-52-medium/ |
 | `Haiku-5.5-high/` | Claude Haiku 5.5 | Claude Code, reasoning effort high | 8:52 | 8 kapitler, 7:55 | $0,25 | https://www.bredland.no/gps/haiku-55-high/ |
 | `GPT-6.3-Astra-medium/` | GPT-6.3 Astra | Codex, reasoning effort medium | 7:03 | 19 kapitler, 5:04 | $1,18 | https://www.bredland.no/gps/gpt-63-astra-medium/ |
-| `DeepSeek-v4.1-flash-1214/` | DeepSeek V4.1 Flash | DeepSeek Harness, effort High | 35:36 | 9 kapitler, 6:14 | $0,44 | – |
+| `DeepSeek-v4.1-flash-1214/` | DeepSeek V4.1 Flash | DeepSeek Harness, effort High | 35:36 | 9 kapitler, 6:14 | $0,44 | https://www.bredland.no/gps/deepseek-41-flash-high/ |
 | `Gemini-3.8-Flash-interactive/` | Gemini 3.7 → 3.8 Flash | Antigravity, delvis interaktivt, 20. september | 25:26 | 12 scener, 2:00 | ukjent | https://www.bredland.no/gps/gemini-38-flash-interactive/ |
 
 ¹ Summen av implementeringsøktene med verktøy og egenkontroll, uten venting mellom ferdigmelding og neste brukerbestilling eller egne publiseringsøkter. Fable og Astra inkluderer publisering blandet inn i samme tur. Den interaktive referansen har 25:38 brukerpauser og 0:25 separat publisering trukket fra. Argon har et separat blokkert forsøk, Flash en presisering. Opus ble stoppet av ukegrensen etter 16:54 og fortsatte tre dager senere; ventetiden er trukket fra. Neon, GPT-6.2 Astra, GPT-6.2 Sol, Fable 5.2, Haiku 5.5 og GPT-6.3 Astra er én tur hver uten pauser. GPT-6.3 Astra ble startet i sin egen mappe i repoet, ikke i en tom mappe. DeepSeek-kjøringen er sendt inn av Ullerik; tiden er oppgitt, og det finnes ikke noe sesjonsutdrag. [Eksakte målepunkter, tokens og forbehold](docs/SESSION_EVIDENCE.md).
@@ -40,7 +40,7 @@ Den siste raden er opphavet: en delvis interaktiv økt der prompten vokste fram 
 - `GPT-6.2-Astra-medium/` og `GPT-6.2-Sol-medium/`: det åttende og niende svaret, begge tre statiske filer uten bibliotek, bygging eller eksterne kall (åpne `index.html`; Sol starter på pause). Se `NOTES.md` i hver mappe.
 - `Fable-5.2-medium/` og `Haiku-5.5-high/`: det tiende og ellevte svaret, statiske sider uten bibliotek eller bygging (åpne `index.html`; Fable 5.2 trenger WebGL for 3D-delen, Haiku er én fil). Se `NOTES.md` i hver mappe.
 - `GPT-6.3-Astra-medium/`: det tolvte svaret, 13. desember, tre statiske filer uten bibliotek eller bygging (åpne `index.html`). Se `NOTES.md`.
-- `DeepSeek-v4.1-flash-1214/`: det trettende svaret, 15. desember, en statisk side uten bibliotek eller bygging (åpne `index.html`). Kjørt og sendt inn av [Ullerik](https://github.com/Ullerik). Se `NOTES.md` og `README.md` i mappen. Ikke publisert på bredland.no/gps ennå.
+- `DeepSeek-v4.1-flash-1214/`: det trettende svaret, 15. desember, en statisk side uten bibliotek eller bygging (åpne `index.html`). Kjørt og sendt inn av [Ullerik](https://github.com/Ullerik). Se `NOTES.md` og `README.md` i mappen.
 - `*/sessions/`: redigerte opphavsutdrag med native sesjons-ID og hasher. Verktøykropper, intern resonnering og miljøinstruksjoner er utelatt; se `docs/SESSION_EVIDENCE.md`.
 - `site/`: sammenligningssiden som ligger på bredland.no/gps, med skjermbildene i `site/img/` og små utgaver til bildemosaikken i `site/img/t/`. Siden bruker `/site.css` fra bredland.no og står derfor ikke alene.
 

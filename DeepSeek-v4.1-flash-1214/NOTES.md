@@ -9,5 +9,5 @@
 - **API list price**: DeepSeek V4.1 Flash off-peak rates from [DeepSeek's pricing page](https://api-docs.deepseek.com/quick_start/pricing/), checked 2026-12-15: $0.003 per 1M cached input, $0.15 per 1M uncached input and $0.60 per 1M output. The token counts above give $0.0301116 + $0.181689216 + $0.2253186 = $0.437119416, rounded to **$0.44** in the README. Peak rates are twice the off-peak rates.
 - **Length**: 9 chapters, 06:14 in total.
 - **Run locally**: open `index.html` directly. No build step, no libraries and no external requests. All illustrations and formulas are drawn on canvas; the text uses system fonts, with Segoe Print only on Windows and a cursive fallback elsewhere. The 3D chapter can be rotated by dragging, and double-clicking resets the camera.
-- **Published**: not published on bredland.no/gps; no live URL. Seven stills from the film are in [preview/](preview/).
+- **Published**: https://www.bredland.no/gps/deepseek-41-flash-high/ (15 December 2026). Seven stills from the film are in [preview/](preview/).
 - The files in this folder are the delivered answer, copied without hand edits. Playwright Core was installed temporarily for local browser checks and removed before delivery; it is not part of the answer.

@@ -153,3 +153,19 @@ underveis, er tatt ut av sammenligningen etter eierens ønske (kostnaden er nå
 $1,18). Bare `gps/index.html` er endret; forsiden ble skrevet med samme innhold.
 Backup `bredland-publish-20261213-1930Z`. Live `/gps/` er byte-identisk med
 `site/index.html` og nevner ikke gjennomgangen.
+
+## Publisert 15. desember 2026, tretten svar
+
+Kjørt fra `main` / `8c8c593` (PR #11 merget, pushet):
+`python scripts/publish.py --web-root Y:\bredland.no --apply --backup-dir
+C:\Users\larst\.agents\private-archives\bredland-publish-20261215-1452Z`.
+**16 filer** publisert og hashkontrollert: DeepSeek V4.1 Flash
+(`gps/deepseek-41-flash-high/`, seks filer), fire skjermbilder med småbilder, og
+to endrede filer (`index.html`, `gps/index.html`). Før publisering:
+`python scripts/test_publish.py` OK, og lokal kontroll i Chrome ved 1440×900 og
+390×844 med tretten kort, 39 småbilder og 14 kolonner i begge tabellene.
+Kontroll mot https://www.bredland.no etterpå: `/gps/`, de seks appfilene og de
+åtte bildene er byte-identiske med repoet, forsiden sier «tretten» sju steder og
+«tolv» ingen, alle 14 svarlenkene gir 200, og forsiden, `/gps/` og appen lastes
+uten konsollfeil eller sideoverflyt på `/gps/` i begge breddene. Forsiden er
+kopiert til speilet `X:\repos\bredland.no` (lokal commit, ikke pushet).
