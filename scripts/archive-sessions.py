@@ -32,6 +32,8 @@ RUNS = [
     ('Haiku-5.5-high', 'creation', 'claude', '7239d1ae-946f-444d-8589-45e77c4a9c5e', 15, None),
     ('GPT-6.3-Astra-medium', 'creation', 'codex', '01a270b7-b7f5-7702-83d1-5730c83e10dd', 12, 168),
     ('GPT-6.3-Astra-medium', 'review-agent', 'claude', '5a989482-efd6-4f70-b465-326a4d9e4ab7', 5, None),
+    ('Opus-5.6-medium', 'creation', 'claude', 'de9c9429-771c-4844-be3d-241f0f61e438', 17, 239),
+    ('Sonnet-5.6-medium', 'creation', 'claude', 'ebceabb3-1242-4d66-adc7-c2b3275c4677', 13, 457),
 ]
 
 

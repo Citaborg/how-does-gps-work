@@ -18,12 +18,17 @@ ROOT = Path(__file__).resolve().parents[1]
 # Add new apps as slug -> (repo folder, runtime files), and new images (thumbnails as 't/<name>').
 # Later the same day: only gps/index.html, with the Opus review taken out of the comparison.
 # 15 December 2026: deepseek-41-flash-high and its four screenshots with thumbnails.
+# 22 December 2026: opus-56-medium and sonnet-56-medium with their screenshots and thumbnails.
 APPS = {
-    'deepseek-41-flash-high': ('DeepSeek-v4.1-flash-1214', (
-        'index.html', 'styles.css', 'js/core.js', 'js/draw.js', 'js/scenes.js', 'js/player.js')),
+    'opus-56-medium': ('Opus-5.6-medium', (
+        'index.html', 'style.css', 'fonts/alegreya.woff2', 'fonts/caveat.woff2',
+        'js/blyant.js', 'js/kuler.js', 'js/film.js', 'js/spiller.js')),
+    'sonnet-56-medium': ('Sonnet-5.6-medium', (
+        'index.html', 'style.css', 'js/draw.js', 'js/spheres.js', 'js/scenes-2d.js', 'js/scenes-3d.js',
+        'js/scenes-speed-orbit.js', 'js/scenes-trouble.js', 'js/player.js')),
 }
-IMAGES = tuple(folder + name for folder in ('', 't/') for name in (
-    'ds41-0-intro.jpg', 'ds41-1-2d.jpg', 'ds41-2-3d.jpg', 'ds41-3-ekko.jpg'))
+IMAGES = tuple(folder + app + name for folder in ('', 't/') for app in ('opus56', 'sonnet56') for name in (
+    '-0-intro.jpg', '-1-2d.jpg', '-2-3d.jpg', '-3-ekko.jpg'))
 TEXT_TARGETS = ('index.html',)
 
 

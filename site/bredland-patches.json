@@ -1,40 +1,40 @@
 {
-  "description": "Publisering av DeepSeek V4.1 Flash som trettende svar. Forsiden går fra tolv til tretten KI-modeller i meta-beskrivelsen, GPS-kortet og seksjonen #gps. Hvert før-utdrag må forekomme nøyaktig én gang i den live filen.",
+  "description": "Publisering av Claude Opus 5.6 og Claude Sonnet 5.6 som fjortende og femtende svar. Forsiden går fra tretten til femten KI-modeller i meta-beskrivelsen, GPS-kortet og seksjonen #gps. Hvert før-utdrag må forekomme nøyaktig én gang i den live filen.",
   "patches": [
     {
       "target": "index.html",
-      "before": "en tegnet GPS-forklaring laget av tolv KI-modeller fra samme oppgave.",
-      "after": "en tegnet GPS-forklaring laget av tretten KI-modeller fra samme oppgave."
+      "before": "laget av tretten KI-modeller fra samme oppgave.",
+      "after": "laget av femten KI-modeller fra samme oppgave."
     },
     {
       "target": "index.html",
-      "before": "et forsøk med tolv språkmodeller, fra Claude Fable 5.1 og GPT-6 Astra til Gemini 4 Neon, Claude Fable 5.2 og GPT-6.3 Astra. Tolv ulike svar",
-      "after": "et forsøk med tretten språkmodeller, fra Claude Fable 5.1 og GPT-6 Astra til Gemini 4 Neon, GPT-6.3 Astra og DeepSeek V4.1 Flash. Tretten ulike svar"
+      "before": "et forsøk med tretten språkmodeller, fra Claude Fable 5.1 og GPT-6 Astra til Gemini 4 Neon, GPT-6.3 Astra og DeepSeek V4.1 Flash. Tretten ulike svar",
+      "after": "et forsøk med femten språkmodeller, fra Claude Fable 5.1 og GPT-6 Astra til GPT-6.3 Astra, DeepSeek V4.1 Flash, Claude Opus 5.6 og Claude Sonnet 5.6. Femten ulike svar"
     },
     {
       "target": "index.html",
-      "before": "én prompt · tolv KI-modeller</small>",
-      "after": "én prompt · tretten KI-modeller</small>"
+      "before": "én prompt · tretten KI-modeller</small>",
+      "after": "én prompt · femten KI-modeller</small>"
     },
     {
       "target": "index.html",
-      "before": "<h2>Hvordan GPS virker: én prompt, tolv KI-modeller</h2>\n    <p>Hva skjer når tolv språkmodeller",
-      "after": "<h2>Hvordan GPS virker: én prompt, tretten KI-modeller</h2>\n    <p>Hva skjer når tretten språkmodeller"
+      "before": "<h2>Hvordan GPS virker: én prompt, tretten KI-modeller</h2>\n    <p>Hva skjer når tretten språkmodeller",
+      "after": "<h2>Hvordan GPS virker: én prompt, femten KI-modeller</h2>\n    <p>Hva skjer når femten språkmodeller"
     },
     {
       "target": "index.html",
-      "before": "<strong>Claude Haiku 5.5</strong> og <strong>GPT-6.3 Astra</strong>.",
-      "after": "<strong>Claude Haiku 5.5</strong>, <strong>GPT-6.3 Astra</strong> og <strong>DeepSeek V4.1 Flash</strong>."
+      "before": "<strong>GPT-6.3 Astra</strong> og <strong>DeepSeek V4.1 Flash</strong>.",
+      "after": "<strong>GPT-6.3 Astra</strong>, <strong>DeepSeek V4.1 Flash</strong>, <strong>Claude Opus 5.6</strong> og <strong>Claude Sonnet 5.6</strong>."
     },
     {
       "target": "index.html",
-      "before": "laget på sju minutter med egen nettleserkontroll. Sammenligningen",
-      "after": "laget på sju minutter med egen nettleserkontroll. To dager senere kom DeepSeek V4.1 Flash, kjørt og sendt inn av Ullerik på GitHub: fargestift på mørk bunn, for 44 cent til listepris. Sammenligningen"
+      "before": "for 44 cent til listepris. Sammenligningen kan filtreres på modell,",
+      "after": "for 44 cent til listepris. 22. desember kom Opus 5.6 med én sammenhengende fargestiftfilm uten klipp, og Sonnet 5.6 med en billedbok i tjue kapitler. Du velger selv hvilke modeller siden skal vise,"
     },
     {
       "target": "index.html",
-      "before": "de tolv svarene og sammenligningen.</a>",
-      "after": "de tretten svarene og sammenligningen.</a>"
+      "before": "de tretten svarene og sammenligningen.</a>",
+      "after": "de femten svarene og sammenligningen.</a>"
     }
   ]
 }

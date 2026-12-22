@@ -314,6 +314,42 @@
       "user_pause_seconds": 0,
       "publication_only_seconds": 0,
       "display": "7:03"
+    },
+    {
+      "app": "Opus-5.6-medium",
+      "trace": "Opus-5.6-medium/sessions/creation.jsonl",
+      "intervals": [
+        {
+          "start_record": 17,
+          "end_record": 239,
+          "start": "2026-12-22T08:25:49.111Z",
+          "end": "2026-12-22T08:39:10.557Z",
+          "category": "implementation_and_checks",
+          "seconds": 801.446
+        }
+      ],
+      "implementation_and_checks_seconds": 801.446,
+      "user_pause_seconds": 0,
+      "publication_only_seconds": 0,
+      "display": "13:21"
+    },
+    {
+      "app": "Sonnet-5.6-medium",
+      "trace": "Sonnet-5.6-medium/sessions/creation.jsonl",
+      "intervals": [
+        {
+          "start_record": 13,
+          "end_record": 457,
+          "start": "2026-12-22T08:27:18.988Z",
+          "end": "2026-12-22T08:43:15.503Z",
+          "category": "implementation_and_checks",
+          "seconds": 956.515
+        }
+      ],
+      "implementation_and_checks_seconds": 956.515,
+      "user_pause_seconds": 0,
+      "publication_only_seconds": 0,
+      "display": "15:57"
     }
   ],
   "other_attempts": [

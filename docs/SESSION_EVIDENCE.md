@@ -2,8 +2,9 @@
 
 Kontrollert 29. oktober 2026, oppdatert 19. november 2026 med Gemini 4 Neon,
 GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2, Claude Haiku 5.5 og Antigravitys
-tokenfelt, 13. desember 2026 med GPT-6.3 Astra og 15. desember med DeepSeek
-V4.1 Flash, som ikke har noe sesjonsutdrag. De andre appene har en `sessions/`-mappe med avgrensede
+tokenfelt, 13. desember 2026 med GPT-6.3 Astra 15. desember med DeepSeek
+V4.1 Flash, som ikke har noe sesjonsutdrag, og 22. desember med Claude Opus 5.6 og
+Claude Sonnet 5.6. De andre appene har en `sessions/`-mappe med avgrensede
 JSONL-utdrag og manifest med opprinnelig sesjons-ID, kildefilens SHA-256,
 inklusive linje-/steggrenser og utdragets SHA-256. Dialogene er lesbare uten et
 bestemt KI-verktøy. Den felles bestillingen ligger i [USER_PROMPTS.md](../USER_PROMPTS.md).
@@ -39,6 +40,8 @@ hovedutdraget, og tallene deres endres derfor ikke av pausefratrekket.
 | Claude Haiku 5.5/high | 19.11 14:45:32.463 | 19.11 14:54:24.086 | **8:52** | [dialog](../Haiku-5.5-high/sessions/creation.jsonl) |
 | GPT-6.3 Astra/medium | 13.12 18:44:36.563 | 13.12 18:51:39.814 | **7:03** | [dialog](../GPT-6.3-Astra-medium/sessions/creation.jsonl), [gjennomgang](../GPT-6.3-Astra-medium/sessions/review-agent.jsonl) |
 | DeepSeek V4.1 Flash/High | 15.12, klokkeslett ikke oppgitt | ikke oppgitt | **35:36** (oppgitt) | ikke innsendt, se under |
+| Claude Opus 5.6/medium | 22.12 08:25:49.111 | 22.12 08:39:10.557 | **13:21** | [dialog](../Opus-5.6-medium/sessions/creation.jsonl) |
+| Claude Sonnet 5.6/medium | 22.12 08:27:18.988 | 22.12 08:43:15.503 | **15:57** | [dialog](../Sonnet-5.6-medium/sessions/creation.jsonl) |
 | Interaktiv Gemini-referanse | 20.09 11:15:03 | 20.09 12:06:32 (siste) | **25:26** | [dialog](../Gemini-3.8-Flash-interactive/sessions/creation.jsonl) |
 
 ### Den interaktive referansen, økt for økt
@@ -152,6 +155,19 @@ er derfor oppgitt separat og erstatter ikke tiden til ferdig svar.
   uten presisering, startet uten andre svar i mappen. Det følger ikke med noen
   logg, så tiden, tokentallene og arbeidsmåten er innsenderens opplysninger og
   ikke kontrollert her. Kjøringen står derfor ikke i `TIMING.json`.
+- Claude Opus 5.6 og Claude Sonnet 5.6 (Claude Code, reasoning effort medium) ble
+  startet 22. desember med to minutters mellomrom, i hver sin mappe inne i dette
+  repoet. Mappene hadde bare en kopi av prompten (byte-identisk med roten), og
+  arbeidsreglene for maskinen ble lastet. Verktøykallene viser ingen lesing av de
+  andre svarmappene. Begge hentet UiO-artikkelen med curl.
+  Opus: én tur, ti modellsvar og 18 verktøykall, tre runder med stillbilder og
+  rettelser. Sonnet: 25 modellsvar og 42 verktøykall. 08:38:57 meldte den at siden
+  var bygget og committet (`04c658e`) og at en gjennomgang gikk; det regnes ikke som
+  ferdigmelding, fordi den selv sa at funnene skulle rettes. Gjennomgangen (Codex,
+  GPT-6.3 Astra/medium, skrivebeskyttet) svarte 08:41:41 med 14 funn, Sonnet rettet
+  dem (`03ff0d6`) og meldte ferdig 08:43:15. Ventetiden på 2:44 er med i de 15:57,
+  siden ingen bruker var involvert. Gjennomgangen er ikke eksportert, og tokenene er
+  holdt utenfor tabellene, som for GPT-6.3 Astra. Den påvirket likevel svaret.
 
 ## Tokenregnskap
 
@@ -197,9 +213,14 @@ Claude Code-kategoriene.
 DeepSeek V4.1 Flash, fra bruksoversikten i DeepSeek Harness: **375 531** output og
 **60 763 816** input, hvorav **60 563 072** cachet.
 
+Opus 5.6: **87 529** output, **20** vanlig input, **187 617** cache-opprettelse og
+**1 101 446** cache-lesing over 10 unike meldings-ID-er. Sonnet 5.6: **90 505** output,
+**52** vanlig input, **225 917** cache-opprettelse og **4 174 326** cache-lesing over 25.
+Codex-gjennomgangen Sonnet startet: 4 160 output og 455 187 input, hvorav 382 353 cachet.
+
 ## Kostnad til listepris
 
-De tolv første kjøringene gikk på abonnement (Claude Code, Codex, Antigravity) og ble ikke
+Alle kjøringene unntatt DeepSeek gikk på abonnement (Claude Code, Codex, Antigravity) og ble ikke
 fakturert per token. Tabellen viser hva tokentallene over ville kostet til
 leverandørenes offentlige API-priser. Prisene er lest 19. november 2026 fra
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing),
@@ -231,6 +252,8 @@ Priser i USD per 1M tokens.
 | Claude Haiku 5.5 | 0,10 / 0,50 | 0,01 / 0,05 | 0,20 / 1,00 | 0,50 / 2,50 | **0,25** |
 | GPT-6.3 Astra | 8 | 0,40 | – | 40 | **1,18** |
 | DeepSeek V4.1 Flash | 0,15 | 0,003 | – | 0,60 | **0,44** |
+| Claude Opus 5.6 | 4 | 0,20 | 8 | 20 | **3,47** |
+| Claude Sonnet 5.6 | 2 | 0,10 | 4 | 10 | **2,23** (3,13 med Codex-gjennomgangen) |
 
 Slik er det regnet:
 
@@ -239,12 +262,13 @@ Slik er det regnet:
   inngår). Ingen enkeltforespørsel var over 272 000 tokens inn (største: 159 916),
   så langkontekst-prisen gjelder ikke.
 - **Claude Code:** `input_tokens`, cache-opprettelse, cache-lesing og output
-  prises hver for seg. Loggene for Fable 5.1, Fable 5.2 og Haiku 5.5 viser at all
+  prises hver for seg. Loggene for Fable 5.1, Fable 5.2, Haiku 5.5, Opus 5.6 og Sonnet 5.6 viser at all
   cache-opprettelse var med én times levetid (2× inn-prisen), ikke fem minutter.
   For Opus 5.5 er den native loggen ikke tilgjengelig lokalt; samme antakelse er
   brukt. Med fem minutters cache ville Opus blitt 7,04 dollar.
 - **Haiku 5.5** har to prislister, valgt per forespørsel etter promptlengde. Tre
   forespørsler lå under 100 000 tokens (0,07 dollar), seks over (0,18 dollar).
+- **Opus 5.6 og Sonnet 5.6** er lest fra Anthropics prisside 22. desember 2026.
 - **DeepSeek** ($0,15 / $0,003 / $0,60) er lest fra
   [prissiden](https://api-docs.deepseek.com/quick_start/pricing/) 15. desember 2026.
   Det er prisen utenom høytrafikk, slik innsenderen har regnet. I høytrafikk
