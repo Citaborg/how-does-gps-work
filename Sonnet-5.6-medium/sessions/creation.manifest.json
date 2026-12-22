@@ -1,28 +1,28 @@
 {
-  "session_id": "ebceabb3-1242-4d66-adc7-c2b3275c4677",
+  "session_id": "be5df334-d3f7-4354-88b5-9d2f8483164e",
   "source_kind": "claude",
-  "source_filename": "ebceabb3-1242-4d66-adc7-c2b3275c4677.jsonl",
-  "source_sha256": "789246bc3b0ab6326ea14d71f6043237688dec5e3af9eddca81a7b6b1a6743c6",
-  "decoded_source_sha256": "789246bc3b0ab6326ea14d71f6043237688dec5e3af9eddca81a7b6b1a6743c6",
+  "source_filename": "be5df334-d3f7-4354-88b5-9d2f8483164e.jsonl",
+  "source_sha256": "f9dae48fe5e8fb6c4c138829e8e1b9d863bf8c69217169d0d78f4b2886e8ea2e",
+  "decoded_source_sha256": "f9dae48fe5e8fb6c4c138829e8e1b9d863bf8c69217169d0d78f4b2886e8ea2e",
   "source_record_bounds_inclusive": [
-    13,
-    457
+    8,
+    317
   ],
-  "trace_sha256": "424ec8bb1f2edae8497c425a96d0f8a2f6a7468e9038a3833bc7f7db04af9d5d",
-  "events": 50,
+  "trace_sha256": "fd74217e0de2e8a9687dd11ee14f004a2b44d78ed440d6da871ccf2a763ab581",
+  "events": 42,
   "models_observed": [
     "claude-sonnet-5-6"
   ],
-  "first_dialogue_at": "2026-12-22T08:27:18.988Z",
-  "last_dialogue_at": "2026-12-22T08:43:15.503Z",
+  "first_dialogue_at": "2026-12-22T10:04:22.602Z",
+  "last_dialogue_at": "2026-12-22T10:12:00.255Z",
   "last_cumulative_token_usage": {
-    "input_tokens": 52,
-    "cache_creation_input_tokens": 225917,
-    "cache_read_input_tokens": 4174326,
-    "output_tokens": 90505
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 153452,
+    "cache_read_input_tokens": 1251028,
+    "output_tokens": 59596
   },
   "usage_method": "sum last usage per unique assistant message ID",
-  "bounded_source_end_at": "2026-12-22T08:43:15.503Z",
+  "bounded_source_end_at": "2026-12-22T10:12:00.255Z",
   "omitted": [
     "system/developer/environment instructions",
     "private reasoning",

@@ -19,16 +19,19 @@ ROOT = Path(__file__).resolve().parents[1]
 # Later the same day: only gps/index.html, with the Opus review taken out of the comparison.
 # 15 December 2026: deepseek-41-flash-high and its four screenshots with thumbnails.
 # 22 December 2026: opus-56-medium and sonnet-56-medium with their screenshots and thumbnails.
+# Later the same day: a second Sonnet run without review (sonnet-56-medium-solo), and the first one again
+# under sonnet-56-medium-with-codex-review. The old sonnet-56-medium address is left as it is: scripts and
+# images there are cached for hours, so it must not get another app with the same file names.
 APPS = {
-    'opus-56-medium': ('Opus-5.6-medium', (
-        'index.html', 'style.css', 'fonts/alegreya.woff2', 'fonts/caveat.woff2',
-        'js/blyant.js', 'js/kuler.js', 'js/film.js', 'js/spiller.js')),
-    'sonnet-56-medium': ('Sonnet-5.6-medium', (
+    'sonnet-56-medium-solo': ('Sonnet-5.6-medium', (
+        'index.html', 'style.css', 'js/sketch.js', 'js/spheres.js', 'js/scen-2d.js', 'js/scen-3d.js',
+        'js/scen-bil.js', 'js/scen-satellitt.js', 'js/scen-problemer.js', 'js/player.js')),
+    'sonnet-56-medium-with-codex-review': ('Sonnet-5.6-medium-with-codex-review', (
         'index.html', 'style.css', 'js/draw.js', 'js/spheres.js', 'js/scenes-2d.js', 'js/scenes-3d.js',
         'js/scenes-speed-orbit.js', 'js/scenes-trouble.js', 'js/player.js')),
 }
-IMAGES = tuple(folder + app + name for folder in ('', 't/') for app in ('opus56', 'sonnet56') for name in (
-    '-0-intro.jpg', '-1-2d.jpg', '-2-3d.jpg', '-3-ekko.jpg'))
+IMAGES = tuple(folder + 'sonnet56solo' + name for folder in ('', 't/') for name in (
+    '-1-2d.jpg', '-2-3d.jpg', '-3-ekko.jpg'))
 TEXT_TARGETS = ('index.html',)
 
 

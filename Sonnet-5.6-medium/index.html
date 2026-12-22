@@ -1,45 +1,45 @@
 <!DOCTYPE html>
-<html lang="nb">
+<html lang="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hvordan GPS virker</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="stage">
-  <canvas id="view" width="1920" height="1080"></canvas>
+  <canvas id="paper" width="1920" height="1080"></canvas>
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <canvas id="ink" width="1920" height="1080"></canvas>
 
   <header>
     <h1>Hvordan GPS virker</h1>
-    <p class="sub">en liten fortelling om tid, lys og kuler som møtes</p>
+    <p id="subtitle">– en stille reise fra ett eneste tidssignal til <em>akkurat her</em></p>
   </header>
 
   <aside id="story" aria-live="polite"></aside>
 
-  <nav id="player" aria-label="Avspilling">
-    <div id="chapterList" hidden></div>
-    <div id="bar"></div>
-    <div class="row">
-      <button id="listBtn" title="Velg kapittel">☰ Kapitler</button>
-      <button id="prevBtn" title="Forrige (←)">⏮</button>
-      <button id="playBtn" title="Spill / pause (mellomrom)">❚❚</button>
-      <button id="nextBtn" title="Neste (→)">⏭</button>
-      <span id="now"></span>
-      <span id="clock"></span>
-      <button id="speedBtn" title="Hastighet">1×</button>
-      <button id="fullBtn" title="Fullskjerm (F)">⛶</button>
-    </div>
+  <nav id="player" aria-label="Avspiller">
+    <button id="prev" title="Forrige kapittel (PageUp)">⏮</button>
+    <button id="play" title="Spill / pause (mellomrom)">❚❚</button>
+    <button id="next" title="Neste kapittel (PageDown)">⏭</button>
+    <div id="bar" role="slider" aria-label="Tidslinje" tabindex="0"><div id="fill"></div><div id="ticks"></div><span id="tip"></span></div>
+    <span id="clock">0:00</span>
+    <button id="chapBtn" title="Velg kapittel">☰ <span id="chapName"></span></button>
+    <button id="speed" title="Tempo">1×</button>
+    <button id="full" title="Fullskjerm (F)">⛶</button>
+    <ol id="chapters" hidden></ol>
   </nav>
 
-  <footer>Ref.: <a target="_blank" rel="noopener" href="https://www.uio.no/studier/emner/matnat/astro/AST2000/h24/blogger/bloggen-til-ellen-og-erica/9-generell-relativitet/gps(1).html">Universitetet i Oslo, AST2000 – «GPS»</a> · Tegningene er ikke i målestokk</footer>
+  <footer>Kilde: <a href="https://www.uio.no/studier/emner/matnat/astro/AST2000/h24/blogger/bloggen-til-ellen-og-erica/9-generell-relativitet/gps(1).html" target="_blank" rel="noopener">Universitetet i Oslo, AST2000 – «GPS»</a></footer>
 </div>
-<script src="js/draw.js"></script>
+<script src="js/sketch.js"></script>
 <script src="js/spheres.js"></script>
-<script src="js/scenes-2d.js"></script>
-<script src="js/scenes-3d.js"></script>
-<script src="js/scenes-speed-orbit.js"></script>
-<script src="js/scenes-trouble.js"></script>
+<script src="js/scen-2d.js"></script>
+<script src="js/scen-3d.js"></script>
+<script src="js/scen-bil.js"></script>
+<script src="js/scen-satellitt.js"></script>
+<script src="js/scen-problemer.js"></script>
 <script src="js/player.js"></script>
 </body>
 </html>

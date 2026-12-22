@@ -33,7 +33,8 @@ RUNS = [
     ('GPT-6.3-Astra-medium', 'creation', 'codex', '01a270b7-b7f5-7702-83d1-5730c83e10dd', 12, 168),
     ('GPT-6.3-Astra-medium', 'review-agent', 'claude', '5a989482-efd6-4f70-b465-326a4d9e4ab7', 5, None),
     ('Opus-5.6-medium', 'creation', 'claude', 'de9c9429-771c-4844-be3d-241f0f61e438', 17, 239),
-    ('Sonnet-5.6-medium', 'creation', 'claude', 'ebceabb3-1242-4d66-adc7-c2b3275c4677', 13, 457),
+    ('Sonnet-5.6-medium-with-codex-review', 'creation', 'claude', 'ebceabb3-1242-4d66-adc7-c2b3275c4677', 13, 457),
+    ('Sonnet-5.6-medium', 'creation', 'claude', 'be5df334-d3f7-4354-88b5-9d2f8483164e', 8, 317),
 ]
 
 

@@ -1,40 +1,20 @@
 {
-  "description": "Publisering av Claude Opus 5.6 og Claude Sonnet 5.6 som fjortende og femtende svar. Forsiden går fra tretten til femten KI-modeller i meta-beskrivelsen, GPS-kortet og seksjonen #gps. Hvert før-utdrag må forekomme nøyaktig én gang i den live filen.",
+  "description": "Publisering av en ny Claude Sonnet 5.6-kjøring uten gjennomgang som sekstende svar. Fortsatt femten modeller, men seksten svar. Hvert før-utdrag må forekomme nøyaktig én gang i den live filen.",
   "patches": [
     {
       "target": "index.html",
-      "before": "laget av tretten KI-modeller fra samme oppgave.",
-      "after": "laget av femten KI-modeller fra samme oppgave."
+      "before": "fra Claude Fable 5.1 og GPT-6 Astra til GPT-6.3 Astra, DeepSeek V4.1 Flash, Claude Opus 5.6 og Claude Sonnet 5.6. Femten ulike svar",
+      "after": "fra Claude Fable 5.1 og GPT-6 Astra til GPT-6.3 Astra, DeepSeek V4.1 Flash, Claude Opus 5.6 og Claude Sonnet 5.6. Seksten ulike svar"
     },
     {
       "target": "index.html",
-      "before": "et forsøk med tretten språkmodeller, fra Claude Fable 5.1 og GPT-6 Astra til Gemini 4 Neon, GPT-6.3 Astra og DeepSeek V4.1 Flash. Tretten ulike svar",
-      "after": "et forsøk med femten språkmodeller, fra Claude Fable 5.1 og GPT-6 Astra til GPT-6.3 Astra, DeepSeek V4.1 Flash, Claude Opus 5.6 og Claude Sonnet 5.6. Femten ulike svar"
+      "before": "og Sonnet 5.6 med en billedbok i tjue kapitler. Du velger",
+      "after": "og Sonnet 5.6 med to filmer: én uten kodegjennomgang, og én der en annen modell fant 14 feil som Sonnet rettet. Du velger"
     },
     {
       "target": "index.html",
-      "before": "én prompt · tretten KI-modeller</small>",
-      "after": "én prompt · femten KI-modeller</small>"
-    },
-    {
-      "target": "index.html",
-      "before": "<h2>Hvordan GPS virker: én prompt, tretten KI-modeller</h2>\n    <p>Hva skjer når tretten språkmodeller",
-      "after": "<h2>Hvordan GPS virker: én prompt, femten KI-modeller</h2>\n    <p>Hva skjer når femten språkmodeller"
-    },
-    {
-      "target": "index.html",
-      "before": "<strong>GPT-6.3 Astra</strong> og <strong>DeepSeek V4.1 Flash</strong>.",
-      "after": "<strong>GPT-6.3 Astra</strong>, <strong>DeepSeek V4.1 Flash</strong>, <strong>Claude Opus 5.6</strong> og <strong>Claude Sonnet 5.6</strong>."
-    },
-    {
-      "target": "index.html",
-      "before": "for 44 cent til listepris. Sammenligningen kan filtreres på modell,",
-      "after": "for 44 cent til listepris. 22. desember kom Opus 5.6 med én sammenhengende fargestiftfilm uten klipp, og Sonnet 5.6 med en billedbok i tjue kapitler. Du velger selv hvilke modeller siden skal vise,"
-    },
-    {
-      "target": "index.html",
-      "before": "de tretten svarene og sammenligningen.</a>",
-      "after": "de femten svarene og sammenligningen.</a>"
+      "before": "de femten svarene og sammenligningen.</a>",
+      "after": "de seksten svarene og sammenligningen.</a>"
     }
   ]
 }

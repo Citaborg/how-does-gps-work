@@ -1,220 +1,157 @@
-'use strict';
-/* The "video" player: one timeline over all scenes, narration, page-turn transitions. */
-
+// «Videoavspilleren»: tidslinje, fortellertekst og myke sideskift.
 (() => {
   const $ = id => document.getElementById(id);
-  const stage = $('stage'), canvas = $('view'), main = canvas.getContext('2d');
-  const prev = document.createElement('canvas');
-  const paper = document.createElement('canvas');
-  const edges = document.createElement('canvas'); // paper that fades the drawing out at its borders
-  const TURN = 1.3;
-
   let total = 0;
   SCENES.forEach(s => { s.start = total; total += s.dur; });
 
-  let now = 0, playing = true, speed = 1, last = null, scale = 1;
-  let prevKey = '', cueKey = '', card = null, dirty = true;
+  // papir med korn, tegnes én gang
+  const pc = $('paper').getContext('2d');
+  pc.fillStyle = C.paper; pc.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26000; i++) {
+    pc.fillStyle = hash(i) > .5 ? 'rgba(120,100,60,.07)' : 'rgba(255,255,255,.5)';
+    pc.fillRect(hash(i + .1) * W, hash(i + .2) * H, 1 + hash(i + .3) * 2, 1 + hash(i + .4) * 2);
+  }
 
-  function makePaper() {
-    paper.width = canvas.width; paper.height = canvas.height;
-    const g = paper.getContext('2d');
-    g.setTransform(scale, 0, 0, scale, 0, 0);
-    g.fillStyle = COL.paper; g.fillRect(0, 0, 1920, 1080);
-    for (let i = 0; i < 26000; i++) {
-      g.fillStyle = hash(i + 5) > .5 ? 'rgba(120,100,70,.09)' : 'rgba(255,255,255,.35)';
-      g.fillRect(hash(i) * 1920, hash(i + .5) * 1080, 1 + hash(i + 2) * 2, 1 + hash(i + 3));
+  function fit() {
+    const k = Math.min(innerWidth / W, innerHeight / H);
+    $('stage').style.transform = `scale(${k}) translate(-50%, -50%)`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // ---- fortellerteksten ----
+  const story = $('story');
+  let notes = new Map(), noteScene = -1;
+  function updateStory(i, t) {
+    if (i !== noteScene) {
+      for (const el of notes.values()) { el.classList.add('out'); setTimeout(() => el.remove(), 900); }
+      notes = new Map(); noteScene = i;
     }
-    for (let i = 0; i < 500; i++) {
-      const x = hash(i + 70) * 1920, y = hash(i + 71) * 1080;
-      g.strokeStyle = 'rgba(130,110,80,.08)';
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x + hash(i + 72) * 18 - 9, y + hash(i + 73) * 8 - 4); g.stroke();
+    const caps = SCENES[i].caps;
+    let cur = -1;
+    caps.forEach((c, j) => { if (t >= c.at) cur = j; });
+    // vis den aktuelle, og den forrige dempet
+    const want = [cur - 1, cur].filter(j => j >= 0);
+    for (const [j, el] of notes) if (!want.includes(j)) { notes.delete(j); el.remove(); }
+    for (const j of want) {
+      let el = notes.get(j);
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'note';
+        el.style.position = i !== noteScene ? '' : 'relative';
+        el.innerHTML = `<h2>${caps[j].h}</h2><p>${caps[j].p}</p>`;
+        const after = [...notes].find(([k]) => k > j);
+        story.insertBefore(el, after ? after[1] : null);
+        notes.set(j, el);
+        void el.offsetWidth;
+        el.classList.add('in');
+      }
+      el.classList.toggle('old', j !== cur);
     }
   }
 
-  function makeEdges() {
-    edges.width = paper.width; edges.height = paper.height;
-    const g = edges.getContext('2d');
-    const fade = (x0, y0, x1, y1) => {
-      const f = g.createLinearGradient(x0 * scale, y0 * scale, x1 * scale, y1 * scale);
-      f.addColorStop(0, 'rgba(0,0,0,0)'); f.addColorStop(1, '#000');
-      g.fillStyle = f; g.fillRect(0, 0, edges.width, edges.height);
-    };
-    fade(1330, 0, 1430, 0);
-    fade(0, 935, 0, 990);
-    const corner = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-    corner.addColorStop(0, '#000'); corner.addColorStop(.7, 'rgba(0,0,0,.85)'); corner.addColorStop(1, 'rgba(0,0,0,0)');
-    g.save(); g.scale(620 * scale, 150 * scale); g.fillStyle = corner; g.fillRect(0, 0, 1, 1); g.restore();
-    g.globalCompositeOperation = 'source-in';
-    g.drawImage(paper, 0, 0);
+  // Et revet ark som sveiper over ved kapittelskifte.
+  function sheet(edge, dir) {
+    const pts = [];
+    for (let y = -20; y <= H + 20; y += 36) pts.push([edge + (hash(y) - .5) * 34, y]);
+    const far = dir > 0 ? W + 100 : -100;
+    const area = [...pts, [far, H + 20], [far, -20]];
+    ctx.save(); ctx.shadowColor = 'rgba(80,60,30,.28)'; ctx.shadowBlur = 30;
+    fill(area, C.paper, 1); ctx.restore();
+    path(pts, { color: C.pencil, width: 3 });
   }
 
-  function resize() {
-    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
-    stage.style.transform = `scale(${k}) translate(-50%,-50%)`;
-    scale = Math.min(2, Math.max(.5, k * (window.devicePixelRatio || 1)));
-    canvas.width = prev.width = Math.round(1920 * scale);
-    canvas.height = prev.height = Math.round(1080 * scale);
-    makePaper();
-    makeEdges();
-    prevKey = ''; dirty = true;
-  }
+  function render(T) {
+    let i = SCENES.findIndex(s => T < s.start + s.dur);
+    if (i < 0) i = SCENES.length - 1;
+    const s = SCENES[i], t = T - s.start;
+    ctx.clearRect(0, 0, W, H);
+    if (!s.gl) Spheres.clear();
+    // tid siden 3D-delen startet, for jevn kamerabevegelse på tvers av kapitler
+    const first3d = SCENES.find(q => q.gl);
+    s.draw(t, first3d ? T - first3d.start : t);
+    if (s.gl && !Spheres.ok) text('Denne delen krever WebGL 2.', 700, 540, { size: 40, color: C.red });
 
-  const sceneAt = t => {
-    let i = SCENES.length - 1;
-    while (i > 0 && SCENES[i].start > t) i--;
+    const next = SCENES[i + 1];
+    const D = 1.1;
+    if (next && !next.cont && t > s.dur - D) {
+      const k = ramp(t, s.dur - D, s.dur);
+      sheet(lerp(W + 60, -60, k), 1);
+      text(next.name, 960, 520, { size: 54, alpha: ramp(k, .5, 1) });
+    }
+    if (i > 0 && !s.cont && t < D) {
+      const k = ramp(t, 0, D);
+      sheet(lerp(W + 60, -60, k), -1);
+      text(s.name, 960, 520, { size: 54, alpha: 1 - ramp(k, 0, .5) });
+    }
+    // liten kapitteltittel
+    if (i > 0) text(s.name, 50, 142, { align: 'left', size: 24, color: C.pencil, alpha: pulse(t, 1, s.dur - .5) });
+    updateStory(i, t);
+
+    $('fill').style.width = `${T / total * 100}%`;
+    const f = v => `${Math.floor(v / 60)}:${String(Math.floor(v % 60)).padStart(2, '0')}`;
+    $('clock').textContent = `${f(T)} / ${f(total)}`;
+    if ($('chapName').textContent !== s.name) {
+      $('chapName').textContent = s.name;
+      [...$('chapters').children].forEach((li, j) => li.classList.toggle('cur', j === i));
+    }
+    $('bar').setAttribute('aria-valuetext', `${s.name}, ${f(T)}`);
     return i;
+  }
+
+  // ---- kontroller ----
+  const q = new URLSearchParams(location.search);
+  let T = clamp(+q.get('t') || 0, 0, total - .01), playing = !q.has('t'), speed = 1, cur = 0, last = null, dirty = true;
+  const setPlay = v => { playing = v; $('play').textContent = v ? '❚❚' : '▶'; };
+  const seek = v => { T = clamp(v, 0, total - .01); dirty = true; };
+  const chapter = i => seek(SCENES[clamp(i, 0, SCENES.length - 1)].start + .001);
+  setPlay(playing);
+
+  $('play').onclick = () => { if (T >= total - .05) seek(0); setPlay(!playing); };
+  $('prev').onclick = () => chapter(T - SCENES[cur].start > 3 ? cur : cur - 1);
+  $('next').onclick = () => chapter(cur + 1);
+  $('speed').onclick = () => { speed = { 1: 1.5, 1.5: 2, 2: .7, .7: 1 }[speed]; $('speed').textContent = `${speed}×`; };
+  $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  $('chapBtn').onclick = e => { e.stopPropagation(); $('chapters').hidden = !$('chapters').hidden; };
+  addEventListener('click', () => { $('chapters').hidden = true; });
+  SCENES.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.textContent = s.name;
+    li.onclick = () => { chapter(i); setPlay(true); };
+    $('chapters').appendChild(li);
+    if (i) { const tick = document.createElement('i'); tick.style.left = `${s.start / total * 100}%`; $('ticks').appendChild(tick); }
+  });
+
+  const bar = $('bar');
+  const at = e => { const r = bar.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width) * total; };
+  bar.onpointerdown = e => { bar.setPointerCapture(e.pointerId); seek(at(e)); };
+  bar.onpointermove = e => {
+    const v = at(e), s = SCENES.findLast(s => s.start <= v);
+    $('tip').style.display = 'block'; $('tip').style.left = `${v / total * 100}%`; $('tip').textContent = s.name;
+    if (bar.hasPointerCapture(e.pointerId)) seek(v);
   };
+  bar.onpointerleave = () => { $('tip').style.display = 'none'; };
 
-  function paint(target, i, t) {
-    ctx = target;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(paper, 0, 0);
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(0, 0, 1430, 990); ctx.clip();
-    SCENES[i].draw(t);
-    ctx.restore();
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(edges, 0, 0); ctx.restore();
-  }
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); $('play').click(); }
+    else if (e.code === 'ArrowRight') seek(T + 5);
+    else if (e.code === 'ArrowLeft') seek(T - 5);
+    else if (e.code === 'PageDown') $('next').click();
+    else if (e.code === 'PageUp') $('prev').click();
+    else if (e.code === 'KeyF') $('full').click();
+  });
 
-  /* The old sheet of paper is lifted off and slides away to the left. */
-  function turnPage(i, t) {
-    const key = i + ':' + canvas.width;
-    if (prevKey !== key) {
-      paint(prev.getContext('2d'), i - 1, SCENES[i - 1].dur);
-      prevKey = key;
-    }
-    ctx = main;
-    const k = smooth(t / TURN);
-    ctx.save();
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.beginPath(); ctx.rect(0, 0, 1430, 990); ctx.clip();
-    ctx.translate(-1600 * k * k, 965 - 40 * Math.sin(k * Math.PI));
-    ctx.rotate(-.12 * k);
-    ctx.translate(0, -990);
-    ctx.shadowColor = 'rgba(60,45,25,.35)'; ctx.shadowBlur = 40 * scale; ctx.shadowOffsetX = 14 * scale;
-    ctx.drawImage(prev, 0, 0, prev.width * 1430 / 1920, prev.height * 990 / 1080, 0, 0, 1430, 990);
-    ctx.restore();
-  }
-
-  function narrate(i, t) {
-    const cues = SCENES[i].cues;
-    let c = -1;
-    while (c + 1 < cues.length && cues[c + 1][0] <= t) c++;
-    const key = i + '.' + c;
-    if (key === cueKey) return;
-    cueKey = key;
-    if (card) {
-      const old = card;
-      old.classList.replace('in', 'out');
-      setTimeout(() => old.remove(), 700);
-      card = null;
-    }
-    if (c < 0) return;
-    const [, head, body, math] = cues[c];
-    card = document.createElement('div');
-    card.className = 'card';
-    [['h2', head], ['p', body], ['div', math]].forEach(([tag, value]) => {
-      if (!value) return;
-      const el = document.createElement(tag);
-      if (tag === 'div') el.className = 'math';
-      el.textContent = value;
-      card.appendChild(el);
-    });
-    $('story').appendChild(card);
-    card.getBoundingClientRect(); // start the transition from the hidden state
-    card.classList.add('in');
-  }
-
-  const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-
-  function frame() {
-    const i = sceneAt(now), t = now - SCENES[i].start;
-    paint(main, i, t);
-    if (i > 0 && t < TURN) turnPage(i, t);
-    narrate(i, t);
-    segs.forEach((seg, k) => seg.firstChild.style.width = 100 * clamp((now - SCENES[k].start) / SCENES[k].dur) + '%');
-    $('now').textContent = `${i + 1}/${SCENES.length}  ${SCENES[i].title}`;
-    $('now').title = SCENES[i].title;
-    $('clock').textContent = mmss(now) + ' / ' + mmss(total);
-    [...$('chapterList').children].forEach((b, k) => b.classList.toggle('cur', k === i));
-  }
-
-  function loop(stamp) {
-    const dt = last === null ? 0 : Math.min(.1, (stamp - last) / 1000);
-    last = stamp;
+  function frame(now) {
+    const dt = last === null ? 0 : Math.min(.1, (now - last) / 1000);
+    last = now;
     if (playing) {
-      now = Math.min(total, now + dt * speed);
-      if (now >= total) setPlaying(false);
+      T += dt * speed;
+      if (T >= total - .01) { T = total - .01; setPlay(false); }
       dirty = true;
     }
-    if (dirty) { dirty = false; frame(); }
-    requestAnimationFrame(loop);
+    if (dirty) { cur = render(T); dirty = false; }
+    requestAnimationFrame(frame);
   }
-
-  function setPlaying(v) { playing = v; $('playBtn').textContent = v ? '❚❚' : '▶'; }
-  function seek(t) { if (Number.isFinite(t)) { now = clamp(t, 0, total); dirty = true; } }
-  /* Playing: start at the page turn. Paused: go past it, to the first cue. */
-  function goto(i) {
-    if (!Number.isInteger(i)) return;
-    seek(SCENES[clamp(i, 0, SCENES.length - 1)].start + (playing ? .001 : TURN + .1));
-  }
-  function toggle() { if (!playing && now >= total) seek(0); setPlaying(!playing); }
-  function back() { const i = sceneAt(now); goto(now - SCENES[i].start > 2 ? i : i - 1); }
-  function full() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-
-  const segs = SCENES.map((s, i) => {
-    const seg = document.createElement('div');
-    seg.className = 'seg'; seg.style.flex = s.dur; seg.title = `${i + 1}. ${s.title}`;
-    seg.appendChild(document.createElement('i'));
-    seg.addEventListener('click', e => {
-      const r = seg.getBoundingClientRect();
-      seek(s.start + s.dur * clamp((e.clientX - r.left) / r.width));
-    });
-    $('bar').appendChild(seg);
-    const b = document.createElement('button');
-    b.textContent = `${i + 1}. ${s.title}`;
-    b.addEventListener('click', () => { setPlaying(true); goto(i); $('chapterList').hidden = true; });
-    $('chapterList').appendChild(b);
-    return seg;
-  });
-
-  $('player').addEventListener('mousedown', e => e.preventDefault());
-  $('playBtn').onclick = toggle;
-  $('prevBtn').onclick = back;
-  $('nextBtn').onclick = () => goto(sceneAt(now) + 1);
-  $('listBtn').onclick = () => $('chapterList').hidden = !$('chapterList').hidden;
-  $('speedBtn').onclick = () => {
-    speed = speed === 1 ? 1.5 : speed === 1.5 ? .75 : 1;
-    $('speedBtn').textContent = String(speed).replace('.', ',') + '×';
-  };
-  $('fullBtn').onclick = full;
-  addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    if (e.code === 'Space') {
-      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return; // let Space press it
-      e.preventDefault(); toggle();
-    }
-    else if (e.code === 'ArrowRight') goto(sceneAt(now) + 1);
-    else if (e.code === 'ArrowLeft') back();
-    else if (e.code === 'KeyF') full();
-    else if (e.code === 'Escape') $('chapterList').hidden = true;
-  });
-  addEventListener('resize', resize);
-
-  /* ?t=seconds (or ?scene=3&at=10) opens at a given moment, paused: handy for review */
-  const q = new URLSearchParams(location.search);
-  const num = k => q.has(k) && Number.isFinite(+q.get(k)) ? +q.get(k) : null;
-  if (num('t') !== null) { setPlaying(false); seek(num('t')); }
-  const sc = num('scene');
-  if (Number.isInteger(sc)) {
-    setPlaying(false);
-    const s = SCENES[clamp(sc - 1, 0, SCENES.length - 1)];
-    seek(s.start + (num('at') === null ? TURN + .1 : num('at')));
-  }
-  window.gps = { seek, goto, scenes: SCENES, pause: () => setPlaying(false), frame };
-
-  resize();
-  requestAnimationFrame(loop);
+  cur = render(T);
+  requestAnimationFrame(frame);
+  window.GPS = { seek, render, scenes: SCENES, total };
 })();

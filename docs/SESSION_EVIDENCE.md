@@ -4,7 +4,7 @@ Kontrollert 29. oktober 2026, oppdatert 19. november 2026 med Gemini 4 Neon,
 GPT-6.2 Astra, GPT-6.2 Sol, Claude Fable 5.2, Claude Haiku 5.5 og Antigravitys
 tokenfelt, 13. desember 2026 med GPT-6.3 Astra 15. desember med DeepSeek
 V4.1 Flash, som ikke har noe sesjonsutdrag, og 22. desember med Claude Opus 5.6 og
-Claude Sonnet 5.6. De andre appene har en `sessions/`-mappe med avgrensede
+Claude Sonnet 5.6 (to kjøringer). De andre appene har en `sessions/`-mappe med avgrensede
 JSONL-utdrag og manifest med opprinnelig sesjons-ID, kildefilens SHA-256,
 inklusive linje-/steggrenser og utdragets SHA-256. Dialogene er lesbare uten et
 bestemt KI-verktøy. Den felles bestillingen ligger i [USER_PROMPTS.md](../USER_PROMPTS.md).
@@ -41,7 +41,8 @@ hovedutdraget, og tallene deres endres derfor ikke av pausefratrekket.
 | GPT-6.3 Astra/medium | 13.12 18:44:36.563 | 13.12 18:51:39.814 | **7:03** | [dialog](../GPT-6.3-Astra-medium/sessions/creation.jsonl), [gjennomgang](../GPT-6.3-Astra-medium/sessions/review-agent.jsonl) |
 | DeepSeek V4.1 Flash/High | 15.12, klokkeslett ikke oppgitt | ikke oppgitt | **35:36** (oppgitt) | ikke innsendt, se under |
 | Claude Opus 5.6/medium | 22.12 08:25:49.111 | 22.12 08:39:10.557 | **13:21** | [dialog](../Opus-5.6-medium/sessions/creation.jsonl) |
-| Claude Sonnet 5.6/medium | 22.12 08:27:18.988 | 22.12 08:43:15.503 | **15:57** | [dialog](../Sonnet-5.6-medium/sessions/creation.jsonl) |
+| Claude Sonnet 5.6/medium + Codex-gjennomgang | 22.12 08:27:18.988 | 22.12 08:43:15.503 | **15:57** | [dialog](../Sonnet-5.6-medium-with-codex-review/sessions/creation.jsonl) |
+| Claude Sonnet 5.6/medium | 22.12 10:04:22.602 | 22.12 10:12:00.255 | **7:38** | [dialog](../Sonnet-5.6-medium/sessions/creation.jsonl) |
 | Interaktiv Gemini-referanse | 20.09 11:15:03 | 20.09 12:06:32 (siste) | **25:26** | [dialog](../Gemini-3.8-Flash-interactive/sessions/creation.jsonl) |
 
 ### Den interaktive referansen, økt for økt
@@ -168,6 +169,20 @@ er derfor oppgitt separat og erstatter ikke tiden til ferdig svar.
   dem (`03ff0d6`) og meldte ferdig 08:43:15. Ventetiden på 2:44 er med i de 15:57,
   siden ingen bruker var involvert. Gjennomgangen er ikke eksportert, og tokenene er
   holdt utenfor tabellene, som for GPT-6.3 Astra. Den påvirket likevel svaret.
+  Mappen het først `Sonnet-5.6-medium` og heter nå `Sonnet-5.6-medium-with-codex-review`.
+  Funnene og rettelsene står i [notatet](../Sonnet-5.6-medium-with-codex-review/NOTES.md).
+- Claude Sonnet 5.6 ble kjørt på nytt samme dag med samme bestilling, i
+  en mappe med bare prompten (byte-identisk med roten) utenfor repoet. Arbeidsreglene
+  for `X:\repos` ble dermed ikke lastet, men maskinens globale regler ble det. Én tur,
+  elleve modellsvar og 39 verktøykall. Loggen viser verken Codex, andre gjennomganger
+  eller lesing av andre svar. Sonnet skrev selv at den lot være å bestille
+  Codex-gjennomgangen fordi den var bedt om å holde seg i mappen. Én underagent
+  (Haiku 5.5) hentet UiO-artikkelen etter at koden var skrevet; ingen filer ble endret
+  etter svaret. Mappen ble flyttet hit etterpå, uten endringer i koden.
+- Før den ble det gjort en fullført Sonnet-kjøring samme dag (økt
+  `b3b7c2ae-cfaf-4ca8-a123-52202a6ecd2b`, 09:48:42–10:03:29 UTC, 14:47, 19 kapitler på
+  11:18). Den fikk et uttrykkelig forbud mot Codex og andre modeller, men ikke den vanlige
+  bestillingslinjen. Den er ikke brukt i sammenligningen, og filene er ikke tatt vare på her.
 
 ## Tokenregnskap
 
@@ -214,9 +229,12 @@ DeepSeek V4.1 Flash, fra bruksoversikten i DeepSeek Harness: **375 531** output 
 **60 763 816** input, hvorav **60 563 072** cachet.
 
 Opus 5.6: **87 529** output, **20** vanlig input, **187 617** cache-opprettelse og
-**1 101 446** cache-lesing over 10 unike meldings-ID-er. Sonnet 5.6: **90 505** output,
+**1 101 446** cache-lesing over 10 unike meldings-ID-er. Sonnet 5.6 med gjennomgang: **90 505** output,
 **52** vanlig input, **225 917** cache-opprettelse og **4 174 326** cache-lesing over 25.
 Codex-gjennomgangen Sonnet startet: 4 160 output og 455 187 input, hvorav 382 353 cachet.
+Sonnet 5.6 uten gjennomgang: **59 596** output, **22** vanlig input, **153 452**
+cache-opprettelse og **1 251 028** cache-lesing over 11. Haiku-underagenten er ikke med i
+tallene: 4 361 output, 4 vanlig input, 19 947 cache-opprettelse og 3 720 cache-lesing.
 
 ## Kostnad til listepris
 
@@ -253,7 +271,8 @@ Priser i USD per 1M tokens.
 | GPT-6.3 Astra | 8 | 0,40 | – | 40 | **1,18** |
 | DeepSeek V4.1 Flash | 0,15 | 0,003 | – | 0,60 | **0,44** |
 | Claude Opus 5.6 | 4 | 0,20 | 8 | 20 | **3,47** |
-| Claude Sonnet 5.6 | 2 | 0,10 | 4 | 10 | **2,23** (3,13 med Codex-gjennomgangen) |
+| Claude Sonnet 5.6 + Codex-gjennomgang | 2 | 0,10 | 4 | 10 | **2,23** (3,13 med gjennomgangen) |
+| Claude Sonnet 5.6 | 2 | 0,10 | 4 | 10 | **1,34** (med en halv cent for Haiku-underagenten) |
 
 Slik er det regnet:
 
