@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hvordan GPS virker – en tegnet fortelling</title>
+<meta name="description" content="En animert strektegning som viser hvordan satellitter gir en bil både posisjon og fart, og hva som kan gå galt.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="kuler" aria-hidden="true"></canvas>
+<canvas id="ark" role="img" aria-label="Animert tegning av hvordan GPS virker"></canvas>
+
+<div id="slor" aria-hidden="true"></div>
+
+<main id="scene">
+  <header id="tittel">
+    <h1>Hvordan GPS virker</h1>
+    <p>En fortelling om tid, kuler og en bil på vei hjem</p>
+    <svg viewBox="0 0 760 40" aria-hidden="true"><path pathLength="1" d="M6 22C90 8 170 30 262 17S430 12 520 21s150 4 232-7M60 33c130-12 300 3 470-5"/></svg>
+  </header>
+  <div id="fortelling" aria-live="polite"></div>
+</main>
+
+<nav id="spiller" aria-label="Avspilling">
+  <div id="meny" hidden></div>
+  <div class="rad">
+    <button id="forrige" aria-label="Forrige scenario"><svg viewBox="0 0 24 24"><path d="M18 5 8.5 12 18 19ZM6 5v14"/></svg></button>
+    <button id="spill" aria-label="Spill av"><svg viewBox="0 0 24 24"><path id="spillikon" d="M7 4.5 19 12 7 19.500Z"/></svg></button>
+    <button id="neste" aria-label="Neste scenario"><svg viewBox="0 0 24 24"><path d="M6 5 15.5 12 6 19ZM18 5v14"/></svg></button>
+    <button id="kapittel" aria-haspopup="true" aria-expanded="false" aria-controls="meny"></button>
+    <span id="tid"></span>
+    <button id="tempo" aria-label="Avspillingshastighet">1×</button>
+    <button id="full" aria-label="Fullskjerm"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </div>
+  <div id="linje" role="slider" tabindex="0" aria-label="Tidslinje" aria-valuemin="0"></div>
+</nav>
+
+<footer>Kilde: <a href="https://www.uio.no/studier/emner/matnat/astro/AST2000/h24/blogger/bloggen-til-ellen-og-erica/9-generell-relativitet/gps(1).html" target="_blank" rel="noopener">«GPS», AST2000, Universitetet i Oslo</a></footer>
+
+<script src="js/blyant.js"></script>
+<script src="js/kuler.js"></script>
+<script src="js/film.js"></script>
+<script src="js/spiller.js"></script>
+</body>
+</html>

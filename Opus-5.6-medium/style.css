@@ -1,0 +1,47 @@
+@font-face{font-family:Caveat;font-weight:400 700;src:url(fonts/caveat.woff2) format("woff2")}
+@font-face{font-family:Alegreya;font-weight:400 600;src:url(fonts/alegreya.woff2) format("woff2")}
+:root{
+  --papir:#f7f2e6;--blyant:#3b3835;--blyant-svak:#6f6961;--strek:#b9b0a0;--rod:#d9482b;
+  --hand:Caveat,"Segoe Print","Bradley Hand",cursive;--tekst:Alegreya,Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--papir);color:var(--blyant);font-family:var(--tekst)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#kuler{mix-blend-mode:multiply}
+#scene{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+
+/* tegningen blekner mot høyre, så teksten alltid har rent papir under seg */
+#slor{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#f7f2e600 calc(50vw + var(--k,1px)*340),#f7f2e6d9 calc(50vw + var(--k,1px)*500))}
+
+#tittel{position:absolute;left:150px;top:150px;opacity:0}
+#tittel h1{margin:0;font:700 150px/1 var(--hand);letter-spacing:-.01em}
+#tittel p{margin:14px 0 0 8px;font:italic 400 44px/1.2 var(--tekst);color:var(--blyant-svak)}
+#tittel svg{display:block;width:800px;margin:6px 0 0;overflow:visible}
+#tittel path{fill:none;stroke:var(--rod);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+
+.replikk{position:absolute;left:1420px;top:270px;width:430px;opacity:0;visibility:hidden}
+.replikk h2{margin:0 0 16px;font:700 62px/.95 var(--hand);text-wrap:balance}
+.replikk p{margin:0;font-size:33px;line-height:1.38;text-wrap:pretty}
+.replikk p+p{margin-top:16px}
+.replikk b{font-weight:600}
+.replikk .formel{font:600 46px/1.15 var(--hand);margin:20px 0 0}
+
+#spiller{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));transition:opacity .5s}
+#spiller.hvile{opacity:.42}
+.rad{display:flex;align-items:center;gap:4px}
+#spiller button{background:none;border:0;color:inherit;font:600 21px/1 var(--hand);height:36px;min-width:36px;padding:0 6px;cursor:pointer;border-radius:6px}
+#spiller button:hover{color:var(--rod)}
+#spiller :focus-visible,footer a:focus-visible{outline:2px solid var(--rod);outline-offset:2px}
+#spiller svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#spiller #kapittel{flex:1;font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tid{font:500 20px/1 var(--hand);font-variant-numeric:tabular-nums;color:var(--blyant-svak);white-space:nowrap}
+#linje{position:relative;height:22px;display:flex;gap:4px;align-items:center;cursor:pointer;touch-action:none}
+#linje i{height:4px;border-radius:3px;background:linear-gradient(90deg,var(--rod) var(--p,0%),var(--strek) var(--p,0%));transition:height .15s}
+#linje:hover i{height:7px}
+#meny{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#fdfaf2;border-radius:10px;padding:10px;box-shadow:0 6px 30px #3b383530;columns:2;column-gap:8px;width:min(520px,100%);max-height:70vh;overflow:auto}
+#meny[hidden]{display:none}
+#spiller #meny button{display:block;width:100%;text-align:left;font-size:24px;break-inside:avoid}
+#meny button[aria-current=true]{color:var(--rod)}
+footer{position:fixed;right:18px;bottom:12px;font-size:14px;color:var(--blyant-svak)}
+footer a{color:inherit;text-underline-offset:2px}
+@media (max-width:1150px){footer{bottom:auto;top:8px;font-size:12px}}
