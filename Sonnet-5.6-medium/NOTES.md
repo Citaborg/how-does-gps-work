@@ -18,5 +18,5 @@
 Checked by Claude Opus 5.6 against the 14 findings from the first run, in the code and in Chrome. This is not an independent review.
 
 - **Same fault**: the narration says the satellite "hears" the Doppler shift; a chapter jump while paused can show an empty sheet with only the chapter name; holding Space toggles playback; the clock stops at 13:59 of 14:00.
-- **Partly**: the ghost position is solved without a clock error, and the film does not say so; the two Doppler waves have different frequencies but also different speeds; the velocity drawing ignores clock drift without saying so.
+- **Partly**: the ghost position is solved without a clock error, and the film does not say so; the two Doppler waves have different frequencies but also different speeds; the velocity drawing ignores clock drift without saying so; in the echo chapter the direct signal is drawn through the high-rise for about two seconds before it is cut.
 - **Not in the first run's list**: the two Doppler formulas have opposite signs, and the detour in the echo chapter is scaled to 30 per cent in the calculation without the film saying so.
