@@ -191,3 +191,19 @@ med repoet, forsiden sier «femten» sju steder og «tretten» ingen, alle 16 sv
 gir 200, og forsiden, `/gps/` og de to appene lastes uten konsollfeil eller
 sideoverflyt i begge breddene. Forsiden er kopiert til speilet `X:\repos\bredland.no`
 (lokal commit, ikke pushet).
+
+## Publisert 22. desember 2026, Sonnet 5.6 uten gjennomgang
+
+Kjørt fra `main` / `e2e0acf` (pushet) med `python scripts/publish.py --apply`, backup
+`C:\Users\larst\.agents\private-archives\bredland-publish-20261222-1139Z`.
+**27 filer** publisert og hashkontrollert: Sonnet 5.6 uten gjennomgang
+(`gps/sonnet-56-medium-solo/`, ti filer), den første kjøringen under ny adresse
+(`gps/sonnet-56-medium-with-codex-review/`, ni filer), tre skjermbilder med småbilder,
+`index.html` og `gps/index.html`. `gps/sonnet-56-medium/` er ikke rørt og viser fortsatt
+den første kjøringen, fordi skriptene der mellomlagres i nettlesere i timevis.
+Før publisering: begge testskriptene OK, og lokal kontroll i Chrome ved 1440×900 og
+390×844. Codex-gjennomgang ga fire funn, og en ny kontroll med Claude-agenter ga ett;
+alle er rettet, men rettelsene er ikke gjennomgått på nytt.
+Etterpå: 26 filer under `/gps/` er byte-identiske med repoet, alle 115 interne lenker og
+bilder gir 200, og forsiden, `/gps/` og de tre Sonnet-adressene lastes uten konsollfeil
+eller sideoverflyt i begge breddene. Speilet er oppdatert (lokal commit, ikke pushet).
