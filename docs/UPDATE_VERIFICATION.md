@@ -169,3 +169,25 @@ Kontroll mot https://www.bredland.no etterpå: `/gps/`, de seks appfilene og de
 «tolv» ingen, alle 14 svarlenkene gir 200, og forsiden, `/gps/` og appen lastes
 uten konsollfeil eller sideoverflyt på `/gps/` i begge breddene. Forsiden er
 kopiert til speilet `X:\repos\bredland.no` (lokal commit, ikke pushet).
+
+## Publisert 22. desember 2026, femten svar og modellvelger
+
+Kjørt fra `main` / `92382b6` (pushet):
+`python scripts/publish.py --web-root \\citaborg\nginx-www\bredland.no --apply
+--backup-dir C:\Users\larst\.agents\private-archives\bredland-publish-20261222-0859Z`.
+Nettverksstien er samme mappe som `Y:\bredland.no`; stasjonsbokstaven var frakoblet.
+**35 filer** publisert og hashkontrollert: Claude Opus 5.6 (`gps/opus-56-medium/`,
+åtte filer), Claude Sonnet 5.6 (`gps/sonnet-56-medium/`, ni filer), åtte skjermbilder
+med småbilder, og to endrede filer (`index.html`, `gps/index.html`).
+`/gps/` har fått modellvelger og oversikt øverst; velgeren filtrerer kort, bilder,
+tabeller og omtale. Før publisering: `python scripts/test_publish.py` og
+`python scripts/test_archive_sessions.py` OK, og lokal kontroll i Chrome ved 1440×900
+og 390×844 av standardvalg, «Bare Anthropic», «Alle», den faste linjen, husket valg og
+bildeblaing. Codex-gjennomgang (GPT-6.3 Astra, medium, skrivebeskyttet) ga seks funn,
+tre middels og tre lave; alle er rettet, rettelsene er kontrollert i Chrome, men ikke
+gjennomgått på nytt.
+Kontroll mot https://www.bredland.no etterpå: 34 filer under `/gps/` er byte-identiske
+med repoet, forsiden sier «femten» sju steder og «tretten» ingen, alle 16 svarlenkene
+gir 200, og forsiden, `/gps/` og de to appene lastes uten konsollfeil eller
+sideoverflyt i begge breddene. Forsiden er kopiert til speilet `X:\repos\bredland.no`
+(lokal commit, ikke pushet).
