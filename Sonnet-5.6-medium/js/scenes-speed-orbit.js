@@ -16,7 +16,7 @@
       road(ROAD);
       /* source moving to the right: each crest is centred where it was emitted */
       const speed = 62, c = 165, T = .8, y = 320;
-      const pos = tt => 230 + speed * .55 * Math.min(tt, 16), sx = pos(t);
+      const pos = tt => 230 + speed * .42 * tt, sx = pos(t);
       for (let n = Math.floor(t / T); n >= 0 && n > t / T - 6; n--) {
         const te = n * T, r = (t - te) * c * .8;
         const a = clamp(1 - r / 640) * at(t, 1.5);
@@ -31,7 +31,7 @@
       const wave = (y0, f, col, a, p, label) => {
         if (!a) return;
         const pts = [];
-        for (let x = 120; x <= 800; x += 4) pts.push([x, y0 + Math.sin((x - 120) * f - t * 2.4) * 30]);
+        for (let x = 120; x <= 800; x += 4) pts.push([x, y0 + Math.sin(f * (x - 120 - 45 * t)) * 30]);
         stroke(pts, { c: col, w: 4, p, j: .8 });
         text(label, 820, y0, { c: col, a, size: 26 });
       };
@@ -52,10 +52,10 @@
   SCENES.push({
     title: 'Farten: fire siktlinjer gir én pil', dur: 40,
     cues: [
-      [0.3, 'Flere vinkler', 'Bilen kjører. Hver satellitt hører sin egen dopplerforskyvning, avhengig av retningen.'],
-      [7.5, 'Skyggen av farten', 'Vi stopper bildet. Satellitt 1 kjenner bare skyggen av fartspilen på sin siktlinje – projeksjonen. (Satellittens egen fart trekker vi fra; den er kjent.)', 'v · û₁ = |v| cos θ₁ = m₁'],
+      [0.3, 'Flere vinkler', 'Bilen kjører. Mottakeren i bilen måler en egen dopplerforskyvning for hvert satellittsignal, avhengig av retningen.'],
+      [7.5, 'Skyggen av farten', 'Vi stopper bildet. Signalet fra satellitt 1 gir bare skyggen av fartspilen på siktlinjen – projeksjonen. (Satellittens egen fart trekker vi fra; den er kjent.)', 'v · û₁ = |v| cos θ₁ = m₁'],
       [15, 'Et mulig område', 'Alle pilspisser på denne vinkelrette streken gir samme måling.'],
-      [20, 'Strekene krysser', 'Med flere satellitter krysser strekene i ett punkt. Der er spissen på fartspilen – både fart og retning.', 'v · ûᵢ + ḃ = mᵢ,   i = 1…4\nukjente: vx, vy, vz og ḃ\n(ḃ = hvor fort bilklokka driver)'],
+      [20, 'Strekene krysser', 'Med flere satellitter krysser strekene i ett punkt. Der er spissen på fartspilen. Tegningen er flat og klokken alt korrigert; i virkeligheten løses også høydefart og klokkedrift.', 'v · ûᵢ + ḃ = mᵢ,   i = 1…4\nukjente: vx, vy, vz og ḃ\n(ḃ = hvor fort bilklokka driver)'],
       [31, 'Svært nøyaktig', 'Fartsmåling med doppler er typisk god til noen få cm/s – bedre enn bilens eget speedometer.']
     ],
     draw(t) {
@@ -227,7 +227,7 @@
       [0.3, 'Atomklokker', 'Hver satellitt har flere atomklokker om bord. Men tiden går ikke like fort der oppe som her nede.'],
       [7, 'Farten bremser', 'Spesiell relativitet: en klokke i fart går saktere. Satellitten taper omtrent 7 mikrosekunder i døgnet.'],
       [13, 'Tyngden slipper taket', 'Generell relativitet: svakere tyngde gjør at klokken går fortere. Gevinsten er omtrent 45 mikrosekunder i døgnet.'],
-      [19, 'Summen', 'Netto går satellittklokken 38 µs for fort hver dag. Uten korreksjon ville posisjonen drevet omtrent 11 km per døgn. Derfor stilles klokken litt saktere før oppskyting.', '+45 − 7 = +38 µs/døgn\n38 µs · c ≈ 11 km\n10,23 MHz → 10,22999999543 MHz']
+      [19, 'Summen', 'Netto går satellittklokken 38 µs for fort hver dag. Uten korreksjon tilsvarer det omtrent 11 km feil i signalavstand per døgn, og navigasjonen blir ubrukelig. Derfor stilles klokken litt saktere før oppskyting.', '+45 − 7 = +38 µs/døgn\n38 µs · c ≈ 11 km\n10,23 MHz → 10,22999999543 MHz']
     ],
     draw(t) {
       const clock = (x, y, r, col, speed, label, a) => {

@@ -68,11 +68,12 @@ function stroke(pts, o = {}) {
   const j = o.j === undefined ? 1.7 : o.j, w = o.w || 3.2;
   const seed = o.seed === undefined ? Math.round(pts[0][0] * 0 + pts.length) : o.seed;
   ctx.save();
+  const base = ctx.globalAlpha;
   ctx.lineCap = ctx.lineJoin = 'round';
   ctx.strokeStyle = crayon(o.c || COL.ink);
   const passes = o.passes || 2;
   for (let s = 0; s < passes; s++) {
-    ctx.globalAlpha = (o.a === undefined ? 1 : o.a) * (s ? .55 : .95);
+    ctx.globalAlpha = base * (o.a === undefined ? 1 : o.a) * (s ? .55 : .95);
     ctx.lineWidth = s ? w * .55 : w;
     ctx.beginPath();
     for (let i = 0; i <= n; i++) {
@@ -100,7 +101,7 @@ const circle = (x, y, r, o = {}) => stroke(arcPts(x, y, r, o.from === undefined 
 function fillShape(pts, color, a = .2) {
   if (a <= 0) return;
   ctx.save();
-  ctx.globalAlpha = a;
+  ctx.globalAlpha *= a;
   // pale fills are labels and lenses that must cover what is underneath
   if (color !== '#fffaf0') ctx.globalCompositeOperation = 'multiply';
   ctx.fillStyle = crayon(color);
@@ -135,7 +136,7 @@ function text(str, x, y, o = {}) {
   const w = ctx.measureText(str).width, s = o.size || 26;
   const left = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
   if (p < 1) { ctx.beginPath(); ctx.rect(left - 4, y - s, w * p + 4, s * 2); ctx.clip(); }
-  ctx.globalAlpha = a;
+  ctx.globalAlpha *= a;
   if (o.halo !== false) {
     ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(247,241,229,.88)'; ctx.lineJoin = 'round';
     ctx.strokeText(str, left, y);
@@ -158,7 +159,7 @@ function arrow(a, b, o = {}) {
 
 function dot(x, y, r, c, a = 1) {
   if (a <= 0 || r <= 0) return;
-  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = crayon(c);
+  ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = crayon(c);
   ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.restore();
   circle(x, y, r, { c, w: 2, j: .8, a });
 }
@@ -174,7 +175,7 @@ function satellite(x, y, color, label, o = {}) {
   const s = o.s || 1, a = o.a === undefined ? 1 : o.a;
   if (a <= 0) return;
   ctx.save();
-  ctx.translate(x, y); ctx.rotate(o.rot || -.18); ctx.scale(s, s); ctx.globalAlpha = a;
+  ctx.translate(x, y); ctx.rotate(o.rot || -.18); ctx.scale(s, s);
   const body = rect(-17, -15, 34, 30);
   fillShape(body, color, .75 * a);
   stroke(body, { c: COL.ink, w: 2.6, seed: 4, a, j: 1 });
@@ -261,17 +262,29 @@ function circleHits(c1, r1, c2, r2) {
 }
 const nearest = (pts, p) => pts.slice().sort((a, b) => dist(a, p) - dist(b, p))[0];
 
-/* Least-squares position in the plane from ranges (receiver clock assumed solved) */
-function solvePos(sats, ranges, guess) {
-  let [x, y] = guess;
-  for (let it = 0; it < 12; it++) {
-    let a = 1e-6, b = 0, c = 1e-6, gx = 0, gy = 0;
+/* Least-squares position in the plane. With withBias the common clock error b is solved too: [x, y, b];
+   without it the receiver clock is taken as already known: [x, y, 0]. */
+function solvePos(sats, ranges, guess, withBias) {
+  let [x, y] = guess, b = 0;
+  const n = withBias ? 3 : 2;
+  for (let it = 0; it < 14; it++) {
+    const M = [0, 1, 2].slice(0, n).map(() => new Array(n + 1).fill(0));
     sats.forEach((s, i) => {
-      const d = Math.hypot(x - s[0], y - s[1]), ux = (x - s[0]) / d, uy = (y - s[1]) / d, e = d - ranges[i];
-      a += ux * ux; b += ux * uy; c += uy * uy; gx += ux * e; gy += uy * e;
+      const d = Math.hypot(x - s[0], y - s[1]), J = [(x - s[0]) / d, (y - s[1]) / d, 1], e = d + b - ranges[i];
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) M[r][c] += J[r] * J[c];
+        M[r][n] += J[r] * e;
+      }
     });
-    const det = a * c - b * b;
-    x -= (c * gx - b * gy) / det; y -= (a * gy - b * gx) / det;
+    for (let c = 0; c < n; c++) {
+      M[c][c] += 1e-9;
+      for (let r = 0; r < n; r++) if (r !== c) {
+        const k = M[r][c] / M[c][c];
+        for (let q = c; q <= n; q++) M[r][q] -= k * M[c][q];
+      }
+    }
+    x -= M[0][n] / M[0][0]; y -= M[1][n] / M[1][1];
+    if (withBias) b -= M[2][n] / M[2][2];
   }
-  return [x, y];
+  return [x, y, b];
 }

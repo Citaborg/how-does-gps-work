@@ -18,10 +18,12 @@
     }
     return false;
   };
+  /* The receiver clock is taken as solved here. If satellite 3 is hidden we get its echo off the glass,
+     and once the car is past the glass there is no echo either: the satellite is simply lost. */
   const measure = p => {
-    const b = p[0] < WALL - 15 && blocked(p);
+    const hidden = blocked(p), b = hidden && p[0] < WALL - 15, lost = hidden && !b;
     const r = [dist(p, S[0]), dist(p, S[1]), dist(p, b ? IMG : S[2])];
-    return { b, r, est: b ? solvePos(S, r, p) : p };
+    return { b, lost, r, est: b ? solvePos(S, r, p) : p };
   };
   const STOP = [[17, 34]];
   const cx = t => 340 + driveTime(t, STOP, 1.5) * 21;
@@ -51,7 +53,7 @@
       [0.3, 'Inn i byen', 'Bilen kjører mot et område med et teglbygg og en stor glassfasade. Her kan signalet lure oss.'],
       [9, 'Skjult satellitt', 'Teglbygget skygger for satellitt 3. Men signalet finner en annen vei: det spretter i glasset. Mottakeren vet ikke det.'],
       [17.5, 'Speilet', 'Vinkel inn er lik vinkel ut. Den reflekterte veien er like lang som en rett linje fra speilbildet av satellitten.', 'θ_inn = θ_ut\nmålt = |S₃′ − P| > |S₃ − P|\nomvei Δ = målt − sann'],
-      [26, 'Feiltrekanten', 'Sirkel 3 blir for stor. De tre sirklene møtes ikke – mottakeren velger et kompromiss: en spøkelsesbil et helt annet sted.'],
+      [26, 'Feiltrekanten', 'Sirkel 3 blir for stor (her regner vi klokken som kjent). De tre sirklene møtes ikke – mottakeren velger et kompromiss: en spøkelsesbil et helt annet sted.'],
       [36, 'Og så hopper den', 'Når bilen kommer fri, spretter posisjonen tilbake. Du har kanskje sett prikken hoppe mellom husene?'],
       [41, 'Mottiltak', 'Gode mottakere vraker satellitter som ikke passer, sjekker signalformen, og støtter seg på hjulsensorer og kart.']
     ],
@@ -90,7 +92,7 @@
           text('speilbildet S₃′', IMG[0], IMG[1] + 54, { c: C[2], a: at(t, 21) * stop, align: 'center' });
           ctx.restore();
         }
-      } else line(S[2], p, { c: C[2], w: 3, a: .7, p: at(t, 2.8, 1.5) });
+      } else if (!m.lost) line(S[2], p, { c: C[2], w: 3, a: .7, p: at(t, 2.8, 1.5) });
 
       car(x, ROAD, { roll: x / 14 });
       /* range circles and the error triangle */
@@ -214,7 +216,7 @@
       const spoof = t > 25.5;
       const jam = at(t, 8, 3) - at(t, 24, 1.5);
       const J = [860, ROAD - 60], rad = 370 * jam;
-      const x = spoof ? 330 + Math.min(t - 25.5, 14) * 32 : 160 + Math.min(t, 25) * 31;
+      const x = 160 + Math.min(t, 25) * 31 + clamp(t - 25, 0, 16) * 8;
       const p = [x, ROAD - 40];
       const lost = jam > .3 && dist(p, J) < rad;
       sats.forEach(([sx, sy, c], i) => {
@@ -242,7 +244,7 @@
       if (lost) {
         const g = 40 + (x - (J[0] - 370)) * .2;
         disc(p[0], p[1], g, COL.D, .2); circle(p[0], p[1], g, { c: COL.D, w: 3.4 });
-        text('ingen posisjon', p[0], p[1] - 175, { align: 'center', c: COL.red, size: 30 });
+        text('ingen posisjon', p[0], p[1] - 215, { align: 'center', c: COL.red, size: 30 });
       }
       car(x, ROAD, { roll: x / 14 });
       if (spoof) {

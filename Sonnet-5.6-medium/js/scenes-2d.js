@@ -254,7 +254,7 @@
       const calc = at(t, 9, 1) - at(t, 19, 1);
       sat(0, t, -5); sat(1, t, -5); sat(2, t, -5); sat(3, t, .5);
       const noisy = at(t, 27, 1.5);
-      const err = [7, -9, 10, -6].map(v => v * noisy * 1.8);
+      const err = [7, -9, 10, -6].map(v => v * noisy * 1.2);
       for (let i = 0; i < 4; i++)
         range(i, p, t, i < 3 ? -5 : 2, { r: dist(S[i], p) + err[i], fill: .08 * (1 - .8 * calc), w: 5 - 2.6 * calc });
       car(x, ROAD, { roll: x / 14, a: 1 - .45 * calc });
@@ -264,7 +264,7 @@
         ctx.restore();
       }
       if (noisy > .2) {
-        const est = solvePos(S, S.map((s, i) => dist(s, p) + err[i]), p);
+        const est = solvePos(S, S.map((s, i) => dist(s, p) + err[i]), p, true), eb = est[2];
         disc(est[0], est[1], 24, COL.ink, .25 * noisy);
         marker(est, t, 28);
         text('beste gjetning', est[0] - 40, est[1] - 75, { a: at(t, 29), align: 'right' });
@@ -272,7 +272,7 @@
         const a = at(t, 29);
         fillShape(arcPts(m[0], m[1], 130), '#fffaf0', .92 * a);
         ctx.save(); ctx.beginPath(); ctx.arc(m[0], m[1], 128, 0, 7); ctx.clip();
-        S.forEach((s, i) => circle(m[0] + (s[0] - est[0]) * z, m[1] + (s[1] - est[1]) * z, (dist(s, p) + err[i]) * z,
+        S.forEach((s, i) => circle(m[0] + (s[0] - est[0]) * z, m[1] + (s[1] - est[1]) * z, (dist(s, p) + err[i] - eb) * z,
           { c: C[i], w: 5, a, from: Math.atan2(est[1] - s[1], est[0] - s[0]) - Math.PI }));
         dot(m[0], m[1], 10, COL.ink, a);
         ctx.restore();

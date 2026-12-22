@@ -145,8 +145,8 @@
     const dt = last === null ? 0 : Math.min(.1, (stamp - last) / 1000);
     last = stamp;
     if (playing) {
-      now = Math.min(total - .01, now + dt * speed);
-      if (now >= total - .01) setPlaying(false);
+      now = Math.min(total, now + dt * speed);
+      if (now >= total) setPlaying(false);
       dirty = true;
     }
     if (dirty) { dirty = false; frame(); }
@@ -154,9 +154,13 @@
   }
 
   function setPlaying(v) { playing = v; $('playBtn').textContent = v ? '❚❚' : '▶'; }
-  function seek(t) { now = clamp(t, 0, total - .01); dirty = true; }
-  function goto(i) { seek(SCENES[clamp(i, 0, SCENES.length - 1)].start + .001); }
-  function toggle() { if (!playing && now >= total - .02) seek(0); setPlaying(!playing); }
+  function seek(t) { if (Number.isFinite(t)) { now = clamp(t, 0, total); dirty = true; } }
+  /* Playing: start at the page turn. Paused: go past it, to the first cue. */
+  function goto(i) {
+    if (!Number.isInteger(i)) return;
+    seek(SCENES[clamp(i, 0, SCENES.length - 1)].start + (playing ? .001 : TURN + .1));
+  }
+  function toggle() { if (!playing && now >= total) seek(0); setPlaying(!playing); }
   function back() { const i = sceneAt(now); goto(now - SCENES[i].start > 2 ? i : i - 1); }
   function full() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 
@@ -171,11 +175,12 @@
     $('bar').appendChild(seg);
     const b = document.createElement('button');
     b.textContent = `${i + 1}. ${s.title}`;
-    b.addEventListener('click', () => { goto(i); $('chapterList').hidden = true; setPlaying(true); });
+    b.addEventListener('click', () => { setPlaying(true); goto(i); $('chapterList').hidden = true; });
     $('chapterList').appendChild(b);
     return seg;
   });
 
+  $('player').addEventListener('mousedown', e => e.preventDefault());
   $('playBtn').onclick = toggle;
   $('prevBtn').onclick = back;
   $('nextBtn').onclick = () => goto(sceneAt(now) + 1);
@@ -186,8 +191,11 @@
   };
   $('fullBtn').onclick = full;
   addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.code === 'Space') { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); toggle(); }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.code === 'Space') {
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return; // let Space press it
+      e.preventDefault(); toggle();
+    }
     else if (e.code === 'ArrowRight') goto(sceneAt(now) + 1);
     else if (e.code === 'ArrowLeft') back();
     else if (e.code === 'KeyF') full();
@@ -197,8 +205,14 @@
 
   /* ?t=seconds (or ?scene=3&at=10) opens at a given moment, paused: handy for review */
   const q = new URLSearchParams(location.search);
-  if (q.has('t')) { seek(+q.get('t')); setPlaying(false); }
-  if (q.has('scene')) { seek(SCENES[clamp(+q.get('scene') - 1, 0, SCENES.length - 1)].start + +(q.get('at') || 0)); setPlaying(false); }
+  const num = k => q.has(k) && Number.isFinite(+q.get(k)) ? +q.get(k) : null;
+  if (num('t') !== null) { setPlaying(false); seek(num('t')); }
+  const sc = num('scene');
+  if (Number.isInteger(sc)) {
+    setPlaying(false);
+    const s = SCENES[clamp(sc - 1, 0, SCENES.length - 1)];
+    seek(s.start + (num('at') === null ? TURN + .1 : num('at')));
+  }
   window.gps = { seek, goto, scenes: SCENES, pause: () => setPlaying(false), frame };
 
   resize();

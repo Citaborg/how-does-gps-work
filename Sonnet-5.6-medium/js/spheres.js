@@ -50,7 +50,7 @@ const Spheres = (() => {
           vec3 ni = normalize(p-uS[i].xyz);
           float s = length(cross(ni,n)), mu = abs(dot(rd,n));
           float d = abs(length(p-uS[i].xyz)-uS[i].w) / (e.x/uFocal*max(s,.06)/max(mu,.2));
-          float a = (1.-smoothstep(2.6,4.4,d))*min(1.,uA[i]*4.)*uLines;
+          float a = (1.-smoothstep(2.6,4.4,d))*min(1.,uA[i]*4.)*uLines*uEarthA;
           if(a>la){ la=a; lc=uC[i]*.82; }
         }
       }
@@ -61,7 +61,9 @@ const Spheres = (() => {
       vec2 t = hit(uEye, rd, uS[i]);
       for(int k=0;k<2;k++){
         float tt = k==0 ? t.x : t.y;
-        if(tt <= 0.05 || tt > tE) continue;
+        if(tt <= 0.05) continue;
+        float vis = tt > tE ? 1.-uEarthA : 1.;   /* hidden behind the Earth as it fades in */
+        if(vis <= 0.) continue;
         vec3 p = uEye+rd*tt, n = (p-uS[i].xyz)/uS[i].w;
         float mu = abs(dot(rd,n));
         float lam = max(dot(k==0?n:-n,light),0.);
@@ -71,13 +73,13 @@ const Spheres = (() => {
         a *= .78 + .44*vn(n*26. + float(i)*7.);            /* crayon grain  */
         float streak = vn(vec3(n.x*3.+n.y*9., n.y*40.-n.x*14., n.z*5.)); /* crayon strokes */
         a *= .86 + .28*streak;
-        tr *= mix(vec3(1.), uC[i], clamp(a,0.,.95));
+        tr *= mix(vec3(1.), uC[i], clamp(a,0.,.95)*vis);
         for(int j=0;j<4;j++){
           if(j<=i || uA[j] <= 0.) continue;
           vec3 nj = normalize(p-uS[j].xyz);
           float s = length(cross(n,nj));
           float d = abs(length(p-uS[j].xyz)-uS[j].w) / (tt/uFocal*max(s,.12)/max(mu,.3));
-          float al = (1.-smoothstep(2.4,4.2,d)) * (k==0?1.:.78) * min(1.,min(uA[i],uA[j])*4.) * uLines;
+          float al = (1.-smoothstep(2.4,4.2,d)) * (k==0?1.:.78) * min(1.,min(uA[i],uA[j])*4.) * uLines * vis;
           if(al > la){ la = al; vec3 m = mix(uC[i],uC[j],.5); lc = clamp(mix(vec3(dot(m, vec3(.333))), m, 2.2)*.78, 0., 1.); }
         }
       }

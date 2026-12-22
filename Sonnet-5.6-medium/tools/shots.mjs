@@ -26,11 +26,15 @@ ws.onmessage = e => {
   if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map(a => a.value).join(' '));
 };
 const send = (method, params = {}) => new Promise(r => { wait.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
-const run = async expression => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result.value;
+const run = async expression => {
+  const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (!r || r.exceptionDetails) errors.push(r?.exceptionDetails.exception?.description || 'evaluation failed: ' + expression);
+  return r?.result.value;
+};
 await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
 await send('Page.navigate', { url: pathToFileURL(path.join(root, 'index.html')).href + '?t=0' });
-await new Promise(r => setTimeout(r, 1500));
+await run(`new Promise(r => { const wait = () => window.gps ? r() : setTimeout(wait, 100); wait(); })`);
 const scenes = await run('gps.scenes.map(s => ({ dur: s.dur, start: s.start }))');
 const list = moments.length ? moments.map(m => m.split(':').map(Number))
   : scenes.flatMap((s, i) => [.25, .5, .75, .97].map(k => [i + 1, Math.round(s.dur * k)]));
